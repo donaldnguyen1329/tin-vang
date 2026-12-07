@@ -45,7 +45,7 @@ Thời gian cài lần đầu: khoảng 1–2 giờ, phần lớn là chờ cài
 | Ở đâu | Máy nằm ở **Việt Nam** (IP Việt Nam) | Trang SJC và Bảo Tín Minh Châu chặn truy cập từ nước ngoài / đám mây. |
 | Ổ đĩa | Còn trống ít nhất **20 GB** | Mỗi lần chạy giữ bản gốc video và thư mục dựng tạm trên máy, có thể gần 1 GB một lần. Xem mục 12, "Đầy ổ đĩa". |
 | App Claude | App Claude cho máy tính (desktop), gói trả phí có **Claude Code** (tab Code) và **Scheduled tasks** | Tải ở claude.ai/download. |
-| Tài khoản GitHub | Được chủ dự án mời vào repo `tin-vang` (repo riêng tư) | Xem bước 1. |
+| Tài khoản GitHub | Không bắt buộc (repo công khai, tải được không cần đăng nhập) | Xem bước 1. |
 | Tài khoản Google | Gmail / Google Workspace có Google Drive, Sheets, Docs | Dùng tài khoản của bạn. |
 | Tài khoản HeyGen | Gói xuất được **1080p** và **không gắn logo** HeyGen (bản gốc dùng gói Creator) | Mỗi video tốn credit, xem bước 5. |
 | Mật khẩu máy | Bạn tự gõ khi cài Homebrew | Không bao giờ gõ mật khẩu vào chat với Claude. |
@@ -54,26 +54,16 @@ Thời gian cài lần đầu: khoảng 1–2 giờ, phần lớn là chờ cài
 
 ## 1. Tải repo về máy
 
-Repo `donaldnguyen1329/tin-vang` là repo **riêng tư (private)**:
-- chỉ người được chủ dự án mời mới thấy và tải được;
-- người khác mở link sẽ thấy lỗi 404.
+Repo công khai: https://github.com/donaldnguyen1329/tin-vang. Ai cũng tải được, không cần tài khoản GitHub.
 
-1. Gửi tên tài khoản GitHub của bạn cho chủ dự án.
-2. Chủ dự án mời bạn vào repo: Settings → Collaborators → Add people.
-3. Mở email mời, hoặc vào github.com/notifications, rồi bấm **Accept invitation**.
-4. Tải repo về. Cách dễ nhất là dùng **GitHub Desktop**:
-   - cài từ desktop.github.com;
-   - đăng nhập GitHub;
-   - chọn File → Clone repository → `donaldnguyen1329/tin-vang`;
-   - chọn nơi lưu, ví dụ thư mục `TinVang` trong thư mục người dùng.
+Tải bằng Terminal (`git` có sẵn trên Mac; lần đầu gõ `git`, macOS có thể hỏi cài "Command Line Tools", bấm Install):
+```bash
+mkdir -p ~/TinVang && cd ~/TinVang && git clone https://github.com/donaldnguyen1329/tin-vang.git
+```
 
-   Hoặc dùng Terminal, nếu đã có `gh` (bước 2):
-   ```bash
-   gh auth login
-   ```
-   ```bash
-   mkdir -p ~/TinVang && cd ~/TinVang && gh repo clone donaldnguyen1329/tin-vang
-   ```
+Hoặc dùng **GitHub Desktop** (desktop.github.com): File → Clone repository → tab URL → dán `https://github.com/donaldnguyen1329/tin-vang.git` → chọn nơi lưu, ví dụ thư mục `TinVang` trong thư mục người dùng.
+
+Không nên bấm "Download ZIP" trên trang GitHub: bản ZIP không có git nên về sau không cập nhật bằng `git pull` được (bước 10).
 
 Từ đây gọi thư mục vừa tải về là **thư mục repo**, ví dụ `~/TinVang/tin-vang`.
 

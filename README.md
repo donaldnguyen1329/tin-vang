@@ -18,4 +18,4 @@ Hệ thống không tự đăng lên kênh nào.
 - **Các bước:** `.claude/skills/<bước>/SKILL.md`
 - **Cấu hình:** `config/settings.yaml` (dùng chung) và `config/tai-khoan.yaml` (riêng từng máy, không lên GitHub; mẫu `config/tai-khoan.mau.yaml`)
 
-Repo riêng tư, chỉ dùng nội bộ công ty.
+Repo công khai: ai cũng tải về và cài trên máy mình được, theo [SETUP.md](SETUP.md). Mỗi người dùng tài khoản HeyGen, Google của chính mình; không có tài khoản hay ID của ai trong repo.

@@ -375,4 +375,4 @@ noi_giao:
 repo:
   github_tai_khoan: "donaldnguyen1329"  # bản gốc (chốt 07-12) [ĐÃ CHỐT]
   github_ten_repo: "tin-vang"
-  che_do: private                       # [ĐÃ CHỐT]
+  che_do: public                        # công khai (chốt 07-12, trước đó private)

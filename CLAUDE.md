@@ -25,7 +25,7 @@ Không đạt điều kiện nào thì để trong SKILL.md (hoặc `references/
 
 ## Dự án làm gì
 
-Mỗi sáng hệ thống tự làm một video bản tin thị trường vàng, giao cho người duyệt trước 9h. Người duyệt xem, duyệt rồi tự đăng. Repo chỉ dùng nội bộ công ty.
+Mỗi sáng hệ thống tự làm một video bản tin thị trường vàng, giao cho người duyệt trước 9h. Người duyệt xem, duyệt rồi tự đăng. Repo công khai trên GitHub (chủ dự án quyết định 07-12): không bao giờ đưa tài khoản, ID, email hay dữ liệu lần chạy lên repo.
 
 Repo là một **khung**: mỗi người tải về, cài trên máy tính của mình, dùng tài khoản HeyGen, Google Drive / Sheet / Docs của mình (ghi trong `config/tai-khoan.yaml`), tự đặt lịch chạy. Cách cài: `SETUP.md`.
 
@@ -106,7 +106,7 @@ Không ghi API key, mật khẩu hay token vào repo, phiếu JSON, Google Doc, 
 
 ## Quyền sửa
 
-- **Bản gốc trên GitHub** (repo private của chủ dự án): chỉ chủ dự án đưa thay đổi lên. Người khác muốn góp thay đổi thì gửi cho chủ dự án.
+- **Bản gốc trên GitHub** (repo công khai của chủ dự án): chỉ chủ dự án đưa thay đổi lên. Người khác muốn góp thay đổi thì gửi cho chủ dự án.
 - **Bản tải về trên máy mỗi người**: người phụ trách của máy đó được sửa mọi thứ cho hợp với mình (`CLAUDE.md`, `settings.yaml`, skill, code, lịch chạy). Sửa xong nên ghi lại đã sửa gì, vì sao; khi lấy bản mới từ GitHub thì chỗ đã sửa có thể bị đè, xem `SETUP.md` mục "Cập nhật".
 - **tai-khoan.yaml**: chỉ người phụ trách của máy đó điền và sửa.
 - Claude chỉ sửa các file trên trong phiên làm việc có người phụ trách ngồi cùng, không sửa trong lần chạy theo lịch (quy tắc 6).
