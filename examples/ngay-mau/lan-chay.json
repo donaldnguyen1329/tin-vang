@@ -1,0 +1,29 @@
+{
+  "phien_ban_mau": "1.0",
+  "ngay": "2026-12-04",
+  "ma_lan_chay": "2026-12-04-01",
+  "kieu_goi": "lich",
+  "may": "máy chạy",
+  "bat_dau": "2026-12-04T08:00:00+07:00",
+  "loai_ban": "dau_tien",
+  "lam_lai_tu": null,
+  "cac_buoc": [
+    { "buoc": "1", "bat_dau": "2026-12-04T08:00:00+07:00", "ket_thuc": "2026-12-04T08:03:00+07:00", "ket_qua": "da_thu_thap", "dong_trang_thai": "Đọc 6 giá · lần quét 1", "lan": 1 },
+    { "buoc": "2", "bat_dau": "2026-12-04T08:03:00+07:00", "ket_thuc": "2026-12-04T08:04:00+07:00", "ket_qua": "cho_thu_lai", "dong_trang_thai": "Chờ thử lại · BTMC chưa cập nhật hôm nay", "lan": 1 },
+    { "buoc": "1", "bat_dau": "2026-12-04T08:14:00+07:00", "ket_thuc": "2026-12-04T08:17:00+07:00", "ket_qua": "da_thu_thap", "dong_trang_thai": "Đọc 6 giá · lần quét 2", "lan": 2 },
+    { "buoc": "2", "bat_dau": "2026-12-04T08:17:00+07:00", "ket_thuc": "2026-12-04T08:18:00+07:00", "ket_qua": "dat", "dong_trang_thai": "Đạt · 6/6 giá", "lan": 2 },
+    { "buoc": "3", "bat_dau": "2026-12-04T08:18:00+07:00", "ket_thuc": "2026-12-04T08:24:00+07:00", "ket_qua": "da_viet", "dong_trang_thai": "Đã viết · insight: chênh lệch trong nước – thế giới · 1 phương án dự phòng", "lan": 1 },
+    { "buoc": "4", "bat_dau": "2026-12-04T08:24:00+07:00", "ket_thuc": "2026-12-04T08:29:00+07:00", "ket_qua": "da_viet", "dong_trang_thai": "Đã viết · dọc 9:16 · 6 cảnh · ~52 giây", "lan": 1 },
+    { "buoc": "5a", "bat_dau": "2026-12-04T08:29:00+07:00", "ket_thuc": "2026-12-04T08:51:00+07:00", "ket_qua": "da_dung", "dong_trang_thai": "Đã dựng · HeyGen · 51,2 giây · 1080×1920", "lan": 1 },
+    { "buoc": "5b", "bat_dau": "2026-12-04T08:51:00+07:00", "ket_thuc": "2026-12-04T08:57:00+07:00", "ket_qua": "da_dung", "dong_trang_thai": "Đã dựng · wallstreet · 52,2 giây · 1080×1920", "lan": 1 },
+    { "buoc": "6", "bat_dau": "2026-12-04T08:57:00+07:00", "ket_thuc": "2026-12-04T09:06:00+07:00", "ket_qua": "da_giao", "dong_trang_thai": null, "lan": 1 }
+  ],
+  "lan_quet": 2,
+  "dung_o_buoc": null,
+  "ly_do_dung": null,
+  "nhac_chua_duyet": [
+    { "ma_lan_chay": "2026-12-03-01", "ngay": "2026-12-03", "title": null }
+  ],
+  "ket_thuc": "2026-12-04T09:06:00+07:00",
+  "ket_qua": "da_giao"
+}

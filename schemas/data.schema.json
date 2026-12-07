@@ -1,0 +1,1071 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tin-vang/schemas/data.schema.json",
+  "title": "Phiếu data.json – bước 1 ghi giá và tin; bước 2 ghi kết quả kiểm tra",
+  "description": "Bản 1.2 (04-12-2026, phiên skill 3): thêm 'hien_thi_theo_chi' và 'moc_so_sanh' trong kiem_tra.gia. Bản 1.1 (phiên skill 2): thêm hình dạng phần 'kiem_tra'. Bản 1.0 (phiên skill 1): phần bước 1. Schema chỉ giữ hình dạng phiếu, không giữ con số hay nội dung của ngày nào.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "phien_ban_mau",
+    "ngay",
+    "ma_lan_chay",
+    "che_do",
+    "lan_quet",
+    "thu_thap",
+    "gia",
+    "tin_24h",
+    "ghi_chu_thieu",
+    "kiem_tra"
+  ],
+  "properties": {
+    "phien_ban_mau": {
+      "const": "1.2",
+      "description": "Phiên bản mẫu phiếu. Đổi mẫu thì tăng số."
+    },
+    "ngay": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Ngày của bản tin, giờ Việt Nam, YYYY-MM-DD."
+    },
+    "ma_lan_chay": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Mã lần chạy do skill tổng cấp; gọi tay thì '<ngay>-thu'."
+    },
+    "che_do": {
+      "enum": [
+        "hang_ngay",
+        "chay_thu"
+      ]
+    },
+    "lan_quet": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "1 = lần quét đầu; 2 trở lên = lần thử lại vì giá chưa cập nhật."
+    },
+    "thu_thap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bat_dau",
+        "ket_thuc",
+        "noi_chay"
+      ],
+      "properties": {
+        "bat_dau": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Lúc bắt đầu bước 1, có múi giờ (+07:00)."
+        },
+        "ket_thuc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "noi_chay": {
+          "enum": [
+            "may_chay",
+            "dam_may"
+          ],
+          "description": "may_chay: có trình duyệt trong app Claude trên máy chạy. dam_may: chỉ có trình duyệt đám mây."
+        }
+      }
+    },
+    "gia": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Một mục cho mỗi loại giá trong settings.yaml > loai_gia, đúng thứ tự trong settings.",
+      "items": {
+        "$ref": "#/$defs/loai_gia"
+      }
+    },
+    "tin_24h": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "trang_thai",
+        "danh_sach",
+        "ghi_chu"
+      ],
+      "properties": {
+        "trang_thai": {
+          "enum": [
+            "co_tin",
+            "khong_co_tin",
+            "khong_tim_duoc"
+          ]
+        },
+        "danh_sach": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/tin"
+          }
+        },
+        "ghi_chu": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "trang_thai": {
+                "const": "co_tin"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "danh_sach": {
+                "minItems": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "danh_sach": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ghi_chu_thieu": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Mỗi phần thiếu / thay thế / không có đối chiếu một câu. Rỗng nếu đủ cả."
+    },
+    "kiem_tra": {
+      "description": "Bước 1 ghi null. Bước 2 (validate.py) ghi kết quả kiểm tra. Mọi con số ở đây do validate.py tính; bước 3–6 chép nguyên, không tự tính.",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/kiem_tra"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "ma": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "so_hoac_null": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "chu_hoac_null": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "loai_gia": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ma",
+        "ten_hien_thi",
+        "bat_buoc",
+        "trang_thai",
+        "so_chinh",
+        "doi_chieu",
+        "cac_lan_thu",
+        "ghi_chu"
+      ],
+      "properties": {
+        "ma": {
+          "$ref": "#/$defs/ma",
+          "description": "Mã loại giá, khớp loai_gia.ma trong settings."
+        },
+        "ten_hien_thi": {
+          "type": "string"
+        },
+        "bat_buoc": {
+          "type": "boolean"
+        },
+        "trang_thai": {
+          "enum": [
+            "lay_duoc",
+            "khong_doc_duoc",
+            "khong_tim_thay_dong"
+          ],
+          "description": "lay_duoc: có số chính. khong_doc_duoc: mọi trang nguồn không mở được hoặc bảng trống. khong_tim_thay_dong: trang mở được nhưng không có dòng đúng tên."
+        },
+        "so_chinh": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/doc_gia"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "doi_chieu": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/doc_gia"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cac_lan_thu": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lan_thu"
+          }
+        },
+        "ghi_chu": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "trang_thai": {
+                "const": "lay_duoc"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "so_chinh": {
+                "$ref": "#/$defs/doc_gia"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "so_chinh": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "doc_gia": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Một lần đọc thành công một dòng giá trên một trang. Mọi số và giờ chép NGUYÊN VĂN như trang ghi; validate.py đổi đơn vị và giờ.",
+      "required": [
+        "trang",
+        "ten_nguon",
+        "url",
+        "dong_tren_trang",
+        "la_nguon_thay_the",
+        "mua_vao_nguyen_van",
+        "ban_ra_nguyen_van",
+        "don_vi_tren_trang",
+        "don_vi_nguyen_van",
+        "gio_cap_nhat_nguyen_van",
+        "mui_gio",
+        "cong_cu_doc",
+        "doc_luc"
+      ],
+      "properties": {
+        "trang": {
+          "$ref": "#/$defs/ma",
+          "description": "Mã trang trong settings > trang_nguon, hoặc 'nguoi_duyet_cung_cap'."
+        },
+        "ten_nguon": {
+          "type": "string"
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "null chỉ khi trang = nguoi_duyet_cung_cap."
+        },
+        "dong_tren_trang": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Tên dòng đúng như trên trang."
+        },
+        "la_nguon_thay_the": {
+          "type": "boolean",
+          "description": "true nếu không phải nguồn đầu danh sách 'nguon' trong settings. Chỉ có nghĩa với so_chinh; doi_chieu ghi false."
+        },
+        "mua_vao_nguyen_van": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Chuỗi số như trên trang, vd '133,500,000', '13090', '$3,680.40'. null nếu loại giá không lấy chiều này hoặc trang không có."
+        },
+        "ban_ra_nguyen_van": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "don_vi_tren_trang": {
+          "$ref": "#/$defs/ma",
+          "description": "Mã đơn vị theo settings, vd dong_tren_luong, nghin_dong_tren_chi, usd_tren_ounce, dong_tren_usd."
+        },
+        "don_vi_nguyen_van": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Chữ ghi đơn vị trên trang, để đối chiếu."
+        },
+        "gio_cap_nhat_nguyen_van": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Giờ cập nhật đúng như trang ghi. null nếu trang không ghi."
+        },
+        "mui_gio": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Múi giờ của chuỗi giờ trên trang, tên IANA, vd Asia/Ho_Chi_Minh, America/New_York."
+        },
+        "cong_cu_doc": {
+          "enum": [
+            "trinh_duyet_may_chay",
+            "trinh_duyet_dam_may",
+            "nguoi_duyet_cung_cap"
+          ]
+        },
+        "doc_luc": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Lúc đọc, có múi giờ."
+        }
+      }
+    },
+    "lan_thu": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "trang",
+        "vai_tro",
+        "ket_qua",
+        "ly_do"
+      ],
+      "properties": {
+        "trang": {
+          "$ref": "#/$defs/ma"
+        },
+        "vai_tro": {
+          "enum": [
+            "so_chinh",
+            "doi_chieu"
+          ]
+        },
+        "ket_qua": {
+          "enum": [
+            "lay_duoc",
+            "khong_doc_duoc",
+            "khong_tim_thay_dong",
+            "bo_qua_trung_trang"
+          ]
+        },
+        "ly_do": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "tin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tieu_de",
+        "ten_bao",
+        "link",
+        "gio_dang_nguyen_van",
+        "gio_dang",
+        "tom_tat"
+      ],
+      "properties": {
+        "tieu_de": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ten_bao": {
+          "type": "string",
+          "minLength": 1
+        },
+        "link": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "gio_dang_nguyen_van": {
+          "type": "string"
+        },
+        "gio_dang": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tom_tat": {
+          "type": "string",
+          "minLength": 1,
+          "description": "1–2 câu tự viết, không chép nguyên câu báo, không ghi giá."
+        }
+      }
+    },
+    "kiem_tra": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "phien_ban_validate",
+        "chay_luc",
+        "ket_luan",
+        "dong_trang_thai",
+        "lan_quet",
+        "so_lan_thu_lai_toi_da",
+        "can_thu_lai",
+        "ly_do_dung",
+        "kiem_tra_ky_truoc_khi_dang",
+        "canh_bao",
+        "ghi_chu",
+        "gia_hom_truoc",
+        "gia",
+        "chenh_lech_trong_nuoc_the_gioi"
+      ],
+      "properties": {
+        "phien_ban_validate": {
+          "type": "string"
+        },
+        "chay_luc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ket_luan": {
+          "enum": [
+            "dat",
+            "cho_thu_lai",
+            "dung"
+          ],
+          "description": "dat: làm tiếp bước 3. cho_thu_lai: loại giá bắt buộc chưa cập nhật hôm nay, còn lượt -> skill tổng chờ rồi gọi lại bước 1. dung: dừng cả lần chạy, báo người duyệt."
+        },
+        "dong_trang_thai": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Một dòng ngắn để skill 6 chép lên cột bước 2 của tab Lần chạy."
+        },
+        "lan_quet": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "so_lan_thu_lai_toi_da": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "can_thu_lai": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ma"
+          },
+          "description": "Mã loại giá bắt buộc chưa cập nhật hôm nay."
+        },
+        "ly_do_dung": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "kiem_tra_ky_truoc_khi_dang": {
+          "type": "boolean",
+          "description": "true khi có ít nhất 1 cảnh báo. Skill 6 nhắc người duyệt khi hỏi duyệt."
+        },
+        "canh_bao": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Không dừng, nhưng người duyệt cần xem kỹ (vd biến động > 3%)."
+        },
+        "ghi_chu": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Thiếu / bỏ / nguồn thay thế / không đối chiếu được. Skill 6 chép vào cột Ghi chú."
+        },
+        "gia_hom_truoc": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "co_du_lieu",
+            "ghi_chu"
+          ],
+          "properties": {
+            "co_du_lieu": {
+              "type": "boolean"
+            },
+            "ghi_chu": {
+              "$ref": "#/$defs/chu_hoac_null"
+            }
+          }
+        },
+        "gia": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/kt_loai_gia"
+          }
+        },
+        "chenh_lech_trong_nuoc_the_gioi": {
+          "$ref": "#/$defs/kt_chenh_lech"
+        }
+      }
+    },
+    "kt_loai_gia": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Kết quả kiểm tra một loại giá. Số đã quy đổi: trong nước đồng/lượng, thế giới USD/oz, tỷ giá đồng/USD.",
+      "required": [
+        "ma",
+        "ten_hien_thi",
+        "bat_buoc",
+        "ket_qua",
+        "ly_do",
+        "nguon",
+        "trang",
+        "la_nguon_thay_the",
+        "url",
+        "don_vi",
+        "mua_vao",
+        "ban_ra",
+        "gio_cap_nhat",
+        "ngay_suy_ra",
+        "cap_nhat_hom_nay",
+        "doi_chieu",
+        "so_hom_truoc",
+        "canh_bao_bien_dong",
+        "hien_thi",
+        "hien_thi_theo_chi",
+        "moc_so_sanh"
+      ],
+      "properties": {
+        "ma": {
+          "$ref": "#/$defs/ma"
+        },
+        "ten_hien_thi": {
+          "type": "string"
+        },
+        "bat_buoc": {
+          "type": "boolean"
+        },
+        "ket_qua": {
+          "enum": [
+            "dat",
+            "bo_qua",
+            "chua_cap_nhat",
+            "loi"
+          ],
+          "description": "dat: dùng được. bo_qua: loại không bắt buộc bị bỏ (thiếu, cũ, đọc lỗi). chua_cap_nhat: loại bắt buộc chưa cập nhật hôm nay. loi: loại bắt buộc lỗi -> dừng."
+        },
+        "ly_do": {
+          "$ref": "#/$defs/chu_hoac_null"
+        },
+        "nguon": {
+          "$ref": "#/$defs/chu_hoac_null"
+        },
+        "trang": {
+          "$ref": "#/$defs/chu_hoac_null"
+        },
+        "la_nguon_thay_the": {
+          "type": "boolean"
+        },
+        "url": {
+          "$ref": "#/$defs/chu_hoac_null"
+        },
+        "don_vi": {
+          "enum": [
+            "dong_tren_luong",
+            "usd_tren_ounce",
+            "dong_tren_usd",
+            null
+          ]
+        },
+        "mua_vao": {
+          "$ref": "#/$defs/so_hoac_null"
+        },
+        "ban_ra": {
+          "$ref": "#/$defs/so_hoac_null"
+        },
+        "gio_cap_nhat": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}$",
+          "description": "Giờ cập nhật trên trang, đã đổi về giờ Việt Nam."
+        },
+        "ngay_suy_ra": {
+          "type": "boolean",
+          "description": "true khi trang không ghi ngày (Kitco), ngày lấy theo lúc đọc."
+        },
+        "cap_nhat_hom_nay": {
+          "type": "boolean"
+        },
+        "doi_chieu": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/kt_doi_chieu"
+            }
+          ]
+        },
+        "so_hom_truoc": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/kt_hom_truoc"
+            }
+          ]
+        },
+        "canh_bao_bien_dong": {
+          "type": "boolean"
+        },
+        "hien_thi": {
+          "type": "object",
+          "description": "Chữ viết sẵn để bước 3 chép nguyên, vd '135,5 triệu đồng/lượng', 'giảm 2 triệu đồng/lượng (1,46%)'.",
+          "additionalProperties": false,
+          "properties": {
+            "mua_vao": {
+              "$ref": "#/$defs/chu_hoac_null"
+            },
+            "ban_ra": {
+              "$ref": "#/$defs/chu_hoac_null"
+            },
+            "thay_doi_mua_vao": {
+              "$ref": "#/$defs/chu_hoac_null"
+            },
+            "thay_doi_ban_ra": {
+              "$ref": "#/$defs/chu_hoac_null"
+            }
+          }
+        },
+        "hien_thi_theo_chi": {
+          "description": "Giá trong nước (đồng/lượng) viết sẵn theo chỉ, vd '13,55 triệu đồng/chỉ', 'giảm 200 nghìn đồng/chỉ (1,48%)'. null với giá thế giới, tỷ giá, loại không đạt.",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mua_vao",
+                "ban_ra",
+                "thay_doi_mua_vao",
+                "thay_doi_ban_ra"
+              ],
+              "properties": {
+                "mua_vao": {
+                  "$ref": "#/$defs/chu_hoac_null"
+                },
+                "ban_ra": {
+                  "$ref": "#/$defs/chu_hoac_null"
+                },
+                "thay_doi_mua_vao": {
+                  "$ref": "#/$defs/chu_hoac_null"
+                },
+                "thay_doi_ban_ra": {
+                  "$ref": "#/$defs/chu_hoac_null"
+                }
+              }
+            }
+          ]
+        },
+        "moc_so_sanh": {
+          "description": "Mốc so sánh lấy từ tab Giá, chỉ cùng nguồn. null khi tab Giá không có dòng cùng loại, cùng nguồn.",
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "dau_tuan",
+                "dau_thang",
+                "chuoi_ngay"
+              ],
+              "properties": {
+                "dau_tuan": {
+                  "description": "So với giá cũ nhất trong tuần này (từ thứ 2) trước hôm nay.",
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "#/$defs/kt_moc"
+                    }
+                  ]
+                },
+                "dau_thang": {
+                  "description": "So với giá cũ nhất trong tháng này trước hôm nay.",
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "$ref": "#/$defs/kt_moc"
+                    }
+                  ]
+                },
+                "chuoi_ngay": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "mua_vao",
+                    "ban_ra"
+                  ],
+                  "properties": {
+                    "mua_vao": {
+                      "oneOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "$ref": "#/$defs/kt_chuoi"
+                        }
+                      ]
+                    },
+                    "ban_ra": {
+                      "oneOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "$ref": "#/$defs/kt_chuoi"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "kt_doi_chieu": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ket_qua",
+        "ly_do"
+      ],
+      "properties": {
+        "ket_qua": {
+          "enum": [
+            "khop",
+            "lech_qua_nguong",
+            "khong_so",
+            "khong_co"
+          ]
+        },
+        "ly_do": {
+          "$ref": "#/$defs/chu_hoac_null"
+        },
+        "nguon": {
+          "type": "string"
+        },
+        "mua_vao": {
+          "$ref": "#/$defs/so_hoac_null"
+        },
+        "ban_ra": {
+          "$ref": "#/$defs/so_hoac_null"
+        },
+        "gio_cap_nhat": {
+          "$ref": "#/$defs/chu_hoac_null"
+        },
+        "so_chieu": {
+          "$ref": "#/$defs/chu_hoac_null",
+          "description": "ban_ra / ca_hai / diem_giua_bid_ask."
+        },
+        "so_chinh_dem_so": {
+          "$ref": "#/$defs/so_hoac_null"
+        },
+        "so_doi_chieu_dem_so": {
+          "$ref": "#/$defs/so_hoac_null"
+        },
+        "lech": {
+          "$ref": "#/$defs/so_hoac_null",
+          "description": "Số chính trừ số đối chiếu."
+        },
+        "lech_phan_tram": {
+          "$ref": "#/$defs/so_hoac_null"
+        },
+        "nguong": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "kt_hom_truoc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ngay",
+        "nguon",
+        "mua_vao",
+        "ban_ra",
+        "thay_doi_mua_vao",
+        "phan_tram_mua_vao",
+        "thay_doi_ban_ra",
+        "phan_tram_ban_ra"
+      ],
+      "properties": {
+        "ngay": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Ngày đem ra so (gần nhất cùng nguồn, có thể không phải hôm qua)."
+        },
+        "nguon": {
+          "type": "string"
+        },
+        "mua_vao": {
+          "$ref": "#/$defs/so_hoac_null"
+        },
+        "ban_ra": {
+          "$ref": "#/$defs/so_hoac_null"
+        },
+        "thay_doi_mua_vao": {
+          "$ref": "#/$defs/so_hoac_null"
+        },
+        "phan_tram_mua_vao": {
+          "$ref": "#/$defs/so_hoac_null"
+        },
+        "thay_doi_ban_ra": {
+          "$ref": "#/$defs/so_hoac_null"
+        },
+        "phan_tram_ban_ra": {
+          "$ref": "#/$defs/so_hoac_null"
+        }
+      }
+    },
+    "kt_chenh_lech": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tinh_duoc",
+        "ly_do"
+      ],
+      "properties": {
+        "tinh_duoc": {
+          "type": "boolean"
+        },
+        "ly_do": {
+          "$ref": "#/$defs/chu_hoac_null"
+        },
+        "cong_thuc": {
+          "type": "string"
+        },
+        "ty_gia": {
+          "type": "number"
+        },
+        "the_gioi_quy_doi": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mua_vao": {
+              "$ref": "#/$defs/so_hoac_null"
+            },
+            "ban_ra": {
+              "$ref": "#/$defs/so_hoac_null"
+            }
+          }
+        },
+        "hien_thi_the_gioi_quy_doi": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mua_vao": {
+              "$ref": "#/$defs/chu_hoac_null"
+            },
+            "ban_ra": {
+              "$ref": "#/$defs/chu_hoac_null"
+            }
+          }
+        },
+        "theo_loai": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ma",
+              "ten_hien_thi",
+              "mua_vao",
+              "ban_ra",
+              "hien_thi_mua_vao",
+              "hien_thi_ban_ra"
+            ],
+            "properties": {
+              "ma": {
+                "$ref": "#/$defs/ma"
+              },
+              "ten_hien_thi": {
+                "type": "string"
+              },
+              "mua_vao": {
+                "$ref": "#/$defs/so_hoac_null",
+                "description": "Giá trong nước mua vào trừ giá thế giới Bid quy đổi."
+              },
+              "ban_ra": {
+                "$ref": "#/$defs/so_hoac_null",
+                "description": "Giá trong nước bán ra trừ giá thế giới Ask quy đổi."
+              },
+              "hien_thi_mua_vao": {
+                "$ref": "#/$defs/chu_hoac_null"
+              },
+              "hien_thi_ban_ra": {
+                "$ref": "#/$defs/chu_hoac_null"
+              }
+            }
+          }
+        }
+      }
+    },
+    "kt_moc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ngay",
+        "nguon",
+        "mua_vao",
+        "ban_ra",
+        "thay_doi_mua_vao",
+        "phan_tram_mua_vao",
+        "thay_doi_ban_ra",
+        "phan_tram_ban_ra",
+        "hien_thi"
+      ],
+      "properties": {
+        "ngay": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Ngày của mốc."
+        },
+        "nguon": {
+          "type": "string"
+        },
+        "mua_vao": {
+          "$ref": "#/$defs/so_hoac_null"
+        },
+        "ban_ra": {
+          "$ref": "#/$defs/so_hoac_null"
+        },
+        "thay_doi_mua_vao": {
+          "$ref": "#/$defs/so_hoac_null"
+        },
+        "phan_tram_mua_vao": {
+          "$ref": "#/$defs/so_hoac_null"
+        },
+        "thay_doi_ban_ra": {
+          "$ref": "#/$defs/so_hoac_null"
+        },
+        "phan_tram_ban_ra": {
+          "$ref": "#/$defs/so_hoac_null"
+        },
+        "hien_thi": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "thay_doi_mua_vao",
+            "thay_doi_ban_ra"
+          ],
+          "properties": {
+            "thay_doi_mua_vao": {
+              "$ref": "#/$defs/chu_hoac_null"
+            },
+            "thay_doi_ban_ra": {
+              "$ref": "#/$defs/chu_hoac_null"
+            }
+          }
+        }
+      }
+    },
+    "kt_chuoi": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Chuỗi ngày giá đi cùng một hướng liên tiếp, tính cả hôm nay. Hai dòng cách nhau quá so_hom_truoc_lui_toi_da_ngay thì đứt chuỗi.",
+      "required": [
+        "huong",
+        "so_ngay",
+        "tu_ngay",
+        "gia_tu_ngay",
+        "thay_doi",
+        "phan_tram",
+        "hien_thi",
+        "hien_thi_thay_doi"
+      ],
+      "properties": {
+        "huong": {
+          "enum": [
+            "tang",
+            "giam"
+          ]
+        },
+        "so_ngay": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tu_ngay": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Ngày trước ngày đầu tiên của chuỗi (mốc tính thay đổi cả chuỗi)."
+        },
+        "gia_tu_ngay": {
+          "type": "number"
+        },
+        "thay_doi": {
+          "type": "number"
+        },
+        "phan_tram": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "hien_thi": {
+          "type": "string",
+          "description": "vd 'giảm 3 ngày liên tiếp'."
+        },
+        "hien_thi_thay_doi": {
+          "type": "string",
+          "description": "vd 'giảm 4 triệu đồng/lượng (2,86%)'."
+        }
+      }
+    }
+  }
+}

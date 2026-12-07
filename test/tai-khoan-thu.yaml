@@ -1,0 +1,9 @@
+# Tài khoản GIẢ cho kiểm thử (test/kiem_thu_*.py). Không trỏ tới tài khoản thật nào.
+nguoi_phu_trach: { ten: "Người thử" }
+video:
+  heygen: { tai_khoan: "thu@example.com", avatar_look_id: "look_thu_0001", giong_doc_id: "giong_thu_0001" }
+  tu_lieu: { nguoi_dan_huyk: "look_thu_0001", nguoi_dan_xuong: "look_thu_0001" }
+noi_giao:
+  drive_thu_muc_goc_id: "drive_thu_0001"
+  sheet_id: "sheet_thu_0001"
+  thu: { drive_thu_muc_goc_id: "drive_thu_0002", sheet_id: "sheet_thu_0002" }

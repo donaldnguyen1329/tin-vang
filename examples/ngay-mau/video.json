@@ -1,0 +1,230 @@
+{
+ "phien_ban_mau": "1.0",
+ "ngay": "2026-12-04",
+ "ma_lan_chay": "2026-12-04-thu",
+ "dung_luc": "2026-12-07T15:39:16+07:00",
+ "ket_qua": "da_dung",
+ "dong_trang_thai": "Đã dựng · wallstreet · 52,2 giây · 1080×1920",
+ "bo_dung": "wallstreet",
+ "phong_cach": "mac_dinh",
+ "file_video": "video.mp4",
+ "thoi_luong_giay": 52.2,
+ "khung_hinh": "9:16",
+ "do_phan_giai": "1080x1920",
+ "cach_tinh_moc": "theo_khoang_lang",
+ "so_tren_man_hinh": [
+  {
+   "canh": 1,
+   "chuoi": "20,72",
+   "o_goc": "canh[0].chu_man_hinh[1].noi_dung",
+   "so_chay": true,
+   "xuat_hien": 3.831,
+   "dung_yen_tu": 4.731,
+   "ket_thuc": 6.73,
+   "dat": true
+  },
+  {
+   "canh": 2,
+   "chuoi": "133,5",
+   "o_goc": "bang_gia[sjc_mieng].mua_vao",
+   "so_chay": false,
+   "xuat_hien": 7.028,
+   "dung_yen_tu": 7.308,
+   "ket_thuc": 20.312,
+   "dat": true
+  },
+  {
+   "canh": 2,
+   "chuoi": "137,5",
+   "o_goc": "bang_gia[sjc_mieng].ban_ra",
+   "so_chay": false,
+   "xuat_hien": 7.028,
+   "dung_yen_tu": 7.308,
+   "ket_thuc": 20.312,
+   "dat": true
+  },
+  {
+   "canh": 2,
+   "chuoi": "08:33",
+   "o_goc": "bang_gia[sjc_mieng].gio_cap_nhat",
+   "so_chay": false,
+   "xuat_hien": 7.028,
+   "dung_yen_tu": 7.308,
+   "ket_thuc": 20.312,
+   "dat": true
+  },
+  {
+   "canh": 2,
+   "chuoi": "133,3",
+   "o_goc": "bang_gia[nhan_sjc].mua_vao",
+   "so_chay": false,
+   "xuat_hien": 13.208,
+   "dung_yen_tu": 13.488,
+   "ket_thuc": 20.312,
+   "dat": true
+  },
+  {
+   "canh": 2,
+   "chuoi": "137,3",
+   "o_goc": "bang_gia[nhan_sjc].ban_ra",
+   "so_chay": false,
+   "xuat_hien": 13.208,
+   "dung_yen_tu": 13.488,
+   "ket_thuc": 20.312,
+   "dat": true
+  },
+  {
+   "canh": 2,
+   "chuoi": "08:33",
+   "o_goc": "bang_gia[nhan_sjc].gio_cap_nhat",
+   "so_chay": false,
+   "xuat_hien": 13.208,
+   "dung_yen_tu": 13.488,
+   "ket_thuc": 20.312,
+   "dat": true
+  },
+  {
+   "canh": 2,
+   "chuoi": "131",
+   "o_goc": "bang_gia[nhan_doji].mua_vao",
+   "so_chay": false,
+   "xuat_hien": 13.658,
+   "dung_yen_tu": 13.938,
+   "ket_thuc": 20.312,
+   "dat": true
+  },
+  {
+   "canh": 2,
+   "chuoi": "136",
+   "o_goc": "bang_gia[nhan_doji].ban_ra",
+   "so_chay": false,
+   "xuat_hien": 13.658,
+   "dung_yen_tu": 13.938,
+   "ket_thuc": 20.312,
+   "dat": true
+  },
+  {
+   "canh": 2,
+   "chuoi": "11:59",
+   "o_goc": "bang_gia[nhan_doji].gio_cap_nhat",
+   "so_chay": false,
+   "xuat_hien": 13.658,
+   "dung_yen_tu": 13.938,
+   "ket_thuc": 20.312,
+   "dat": true
+  },
+  {
+   "canh": 2,
+   "chuoi": "130,9",
+   "o_goc": "bang_gia[nhan_btmc].mua_vao",
+   "so_chay": false,
+   "xuat_hien": 14.108,
+   "dung_yen_tu": 14.388,
+   "ket_thuc": 20.312,
+   "dat": true
+  },
+  {
+   "canh": 2,
+   "chuoi": "135,9",
+   "o_goc": "bang_gia[nhan_btmc].ban_ra",
+   "so_chay": false,
+   "xuat_hien": 14.108,
+   "dung_yen_tu": 14.388,
+   "ket_thuc": 20.312,
+   "dat": true
+  },
+  {
+   "canh": 2,
+   "chuoi": "10:51",
+   "o_goc": "bang_gia[nhan_btmc].gio_cap_nhat",
+   "so_chay": false,
+   "xuat_hien": 14.108,
+   "dung_yen_tu": 14.388,
+   "ket_thuc": 20.312,
+   "dat": true
+  },
+  {
+   "canh": 3,
+   "chuoi": "3.676,00",
+   "o_goc": "canh[2].chu_man_hinh[1].noi_dung",
+   "so_chay": true,
+   "xuat_hien": 22.442,
+   "dung_yen_tu": 23.342,
+   "ket_thuc": 29.487,
+   "dat": true
+  },
+  {
+   "canh": 3,
+   "chuoi": "116,78",
+   "o_goc": "canh[2].chu_man_hinh[2].noi_dung",
+   "so_chay": false,
+   "xuat_hien": 25.063,
+   "dung_yen_tu": 25.343,
+   "ket_thuc": 29.487,
+   "dat": true
+  },
+  {
+   "canh": 4,
+   "chuoi": "137,5",
+   "o_goc": "canh[3].chu_man_hinh[1].noi_dung",
+   "so_chay": true,
+   "xuat_hien": 34.395,
+   "dung_yen_tu": 35.295,
+   "ket_thuc": 41.067,
+   "dat": true
+  },
+  {
+   "canh": 4,
+   "chuoi": "20,72",
+   "o_goc": "canh[3].chu_man_hinh[2].noi_dung",
+   "so_chay": true,
+   "xuat_hien": 38.455,
+   "dung_yen_tu": 39.355,
+   "ket_thuc": 41.067,
+   "dat": true
+  }
+ ],
+ "anh_kiem": [
+  "kiem/canh1_cuoi.png",
+  "kiem/canh2_cuoi.png",
+  "kiem/canh3_cuoi.png",
+  "kiem/canh4_cuoi.png",
+  "kiem/canh5_cuoi.png",
+  "kiem/canh6_cuoi.png"
+ ],
+ "can_duyet": [
+  "Lời cuối dừng cách cuối clip 0,0 giây: kéo dài cảnh kết thêm 1 giây bằng khung hình cuối."
+ ],
+ "tu_kiem": [
+  {
+   "cau": 1,
+   "dat": true,
+   "ghi_chu": "52,2 giây (clip 51.2), 1080x1920, có tiếng"
+  },
+  {
+   "cau": 2,
+   "dat": true,
+   "ghi_chu": "phụ đề theo moc-loi (khoảng lặng); xem ảnh, chưa nghe"
+  },
+  {
+   "cau": 3,
+   "dat": true,
+   "ghi_chu": "cảnh 2, 4 có dòng nguồn + giờ chốt"
+  },
+  {
+   "cau": 4,
+   "dat": true,
+   "ghi_chu": "kiểm số 17/17 đạt"
+  },
+  {
+   "cau": 5,
+   "dat": true,
+   "ghi_chu": null
+  },
+  {
+   "cau": 6,
+   "dat": true,
+   "ghi_chu": "chữ nằm trên đầu người dẫn"
+  }
+ ]
+}

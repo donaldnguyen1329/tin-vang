@@ -1,0 +1,180 @@
+{
+  "phien_ban_mau": "1.0",
+  "ngay": "2026-12-04",
+  "ma_lan_chay": "2026-12-04-thu",
+  "viet_luc": "2026-12-04T12:02:00+07:00",
+  "ket_qua": "da_viet",
+  "dong_trang_thai": "Đã viết · insight: chênh lệch trong nước – thế giới · 1 phương án dự phòng",
+  "title": "Giá vàng hôm nay sáng 04/12: vàng miếng SJC cao hơn thế giới 20,72 triệu đồng/lượng",
+  "insight": {
+    "ma": "chenh_lech",
+    "ma_loai_gia": "sjc_mieng",
+    "so_dung": [
+      "kiem_tra.chenh_lech_trong_nuoc_the_gioi.theo_loai[sjc_mieng].hien_thi_ban_ra"
+    ]
+  },
+  "phuong_an_du_phong": [
+    {
+      "ma": "gia_ban_ra",
+      "title": "Giá vàng hôm nay sáng 04/12: vàng miếng SJC bán ra 137,5 triệu đồng/lượng",
+      "cau_hoi_nhip_4": "Vàng miếng SJC sáng nay mua vào – bán ra bao nhiêu? Mua vào 133,5 triệu đồng/lượng, bán ra 137,5 triệu đồng/lượng.",
+      "so_dung": [
+        "kiem_tra.gia[sjc_mieng].hien_thi.mua_vao",
+        "kiem_tra.gia[sjc_mieng].hien_thi.ban_ra"
+      ]
+    }
+  ],
+  "cac_nhip": [
+    {
+      "ma": "hook",
+      "giay_goi_y": "0–3",
+      "loi": "Giá vàng hôm nay sáng 04/12: vàng miếng SJC cao hơn thế giới 20,72 triệu đồng/lượng.",
+      "so_dung": [
+        "kiem_tra.chenh_lech_trong_nuoc_the_gioi.theo_loai[sjc_mieng].hien_thi_ban_ra"
+      ]
+    },
+    {
+      "ma": "gia_hien_tai",
+      "giay_goi_y": "3–15",
+      "loi": "Hiện tại, vàng miếng SJC mua vào 133,5 triệu đồng/lượng, bán ra 137,5 triệu đồng/lượng. Vàng nhẫn SJC 9999 mua vào 13,33 triệu đồng/chỉ, bán ra 13,73 triệu đồng/chỉ.",
+      "so_dung": [
+        "kiem_tra.gia[sjc_mieng].hien_thi.mua_vao",
+        "kiem_tra.gia[sjc_mieng].hien_thi.ban_ra",
+        "kiem_tra.gia[nhan_sjc].hien_thi_theo_chi.mua_vao",
+        "kiem_tra.gia[nhan_sjc].hien_thi_theo_chi.ban_ra"
+      ]
+    },
+    {
+      "ma": "the_gioi_chenh_lech",
+      "giay_goi_y": "15–25",
+      "loi": "Trên thị trường thế giới, giá vàng giao ngay đang ở mức 3.676,00 USD/ounce, quy đổi khoảng 116,78 triệu đồng/lượng, chưa gồm thuế phí.",
+      "so_dung": [
+        "kiem_tra.gia[the_gioi].hien_thi.ban_ra",
+        "kiem_tra.chenh_lech_trong_nuoc_the_gioi.hien_thi_the_gioi_quy_doi.ban_ra"
+      ]
+    },
+    {
+      "ma": "insight",
+      "giay_goi_y": "25–38",
+      "loi": "Mua một lượng vàng miếng SJC, bạn đang trả cao hơn giá thế giới bao nhiêu? Vàng miếng SJC bán ra 137,5 triệu đồng/lượng, so với giá thế giới quy đổi là cao hơn 20,72 triệu đồng/lượng.",
+      "so_dung": [
+        "kiem_tra.gia[sjc_mieng].hien_thi.ban_ra",
+        "kiem_tra.chenh_lech_trong_nuoc_the_gioi.theo_loai[sjc_mieng].hien_thi_ban_ra"
+      ]
+    },
+    {
+      "ma": "goc_nhin_huyk",
+      "giay_goi_y": "38–46",
+      "loi": "Ở góc nhìn người thợ kim hoàn, vàng nhẫn và vàng miếng cùng là vàng ròng, nhưng khác nhau ở thương hiệu và hình thức, nên bảng giá luôn tách riêng từng loại.",
+      "so_dung": []
+    },
+    {
+      "ma": "ket",
+      "giay_goi_y": "46–50",
+      "loi": "Giá có thể còn đổi trong ngày. Theo dõi HuyK để có bản tin sáng mai.",
+      "so_dung": []
+    }
+  ],
+  "loi_ban_tin": "Giá vàng hôm nay sáng 04/12: vàng miếng SJC cao hơn thế giới 20,72 triệu đồng/lượng. Hiện tại, vàng miếng SJC mua vào 133,5 triệu đồng/lượng, bán ra 137,5 triệu đồng/lượng. Vàng nhẫn SJC 9999 mua vào 13,33 triệu đồng/chỉ, bán ra 13,73 triệu đồng/chỉ. Trên thị trường thế giới, giá vàng giao ngay đang ở mức 3.676,00 USD/ounce, quy đổi khoảng 116,78 triệu đồng/lượng, chưa gồm thuế phí. Mua một lượng vàng miếng SJC, bạn đang trả cao hơn giá thế giới bao nhiêu? Vàng miếng SJC bán ra 137,5 triệu đồng/lượng, so với giá thế giới quy đổi là cao hơn 20,72 triệu đồng/lượng. Ở góc nhìn người thợ kim hoàn, vàng nhẫn và vàng miếng cùng là vàng ròng, nhưng khác nhau ở thương hiệu và hình thức, nên bảng giá luôn tách riêng từng loại. Giá có thể còn đổi trong ngày. Theo dõi HuyK để có bản tin sáng mai.",
+  "bang_gia": [
+    {
+      "ma": "sjc_mieng",
+      "ten_hien_thi": "Vàng miếng SJC",
+      "nguon": "SJC",
+      "gio_cap_nhat": "2026-12-04 08:33",
+      "mua_vao": "133,5 triệu đồng/lượng",
+      "ban_ra": "137,5 triệu đồng/lượng",
+      "thay_doi_mua_vao": null,
+      "thay_doi_ban_ra": null
+    },
+    {
+      "ma": "nhan_sjc",
+      "ten_hien_thi": "Vàng nhẫn SJC 9999",
+      "nguon": "SJC",
+      "gio_cap_nhat": "2026-12-04 08:33",
+      "mua_vao": "133,3 triệu đồng/lượng",
+      "ban_ra": "137,3 triệu đồng/lượng",
+      "thay_doi_mua_vao": null,
+      "thay_doi_ban_ra": null
+    },
+    {
+      "ma": "nhan_doji",
+      "ten_hien_thi": "Vàng nhẫn DOJI 9999",
+      "nguon": "DOJI",
+      "gio_cap_nhat": "2026-12-04 11:59",
+      "mua_vao": "131 triệu đồng/lượng",
+      "ban_ra": "136 triệu đồng/lượng",
+      "thay_doi_mua_vao": null,
+      "thay_doi_ban_ra": null
+    },
+    {
+      "ma": "nhan_btmc",
+      "ten_hien_thi": "Vàng nhẫn Bảo Tín Minh Châu 9999",
+      "nguon": "Bảo Tín Minh Châu",
+      "gio_cap_nhat": "2026-12-04 10:51",
+      "mua_vao": "130,9 triệu đồng/lượng",
+      "ban_ra": "135,9 triệu đồng/lượng",
+      "thay_doi_mua_vao": null,
+      "thay_doi_ban_ra": null
+    },
+    {
+      "ma": "the_gioi",
+      "ten_hien_thi": "Giá vàng thế giới (giao ngay)",
+      "nguon": "Kitco",
+      "gio_cap_nhat": "2026-12-04 11:57",
+      "mua_vao": "3.674,00 USD/ounce",
+      "ban_ra": "3.676,00 USD/ounce",
+      "thay_doi_mua_vao": null,
+      "thay_doi_ban_ra": null
+    }
+  ],
+  "dong_nguon": "Nguồn: bảng giá công bố của SJC lúc 08:33, DOJI lúc 11:59, Bảo Tín Minh Châu lúc 10:51; giá thế giới Kitco (giá Ask) lúc 11:57. Quy đổi theo tỷ giá bán ra Vietcombank 26.350 đồng/USD, chưa gồm thuế, phí.",
+  "can_duyet": [],
+  "tu_kiem": [
+    {
+      "cau": 1,
+      "dat": true,
+      "ghi_chu": "kiem_ban_tin.py"
+    },
+    {
+      "cau": 2,
+      "dat": true,
+      "ghi_chu": "kiem_ban_tin.py"
+    },
+    {
+      "cau": 3,
+      "dat": true,
+      "ghi_chu": null
+    },
+    {
+      "cau": 4,
+      "dat": true,
+      "ghi_chu": null
+    },
+    {
+      "cau": 5,
+      "dat": true,
+      "ghi_chu": null
+    },
+    {
+      "cau": 6,
+      "dat": true,
+      "ghi_chu": "Không có số mang cờ biến động."
+    },
+    {
+      "cau": 7,
+      "dat": true,
+      "ghi_chu": null
+    },
+    {
+      "cau": 8,
+      "dat": true,
+      "ghi_chu": null
+    },
+    {
+      "cau": 9,
+      "dat": true,
+      "ghi_chu": null
+    }
+  ]
+}

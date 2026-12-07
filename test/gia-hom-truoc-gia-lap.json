@@ -1,0 +1,12 @@
+{
+  "ghi_chu": "GIẢ LẬP để kiểm thử: số đọc sáng 04-12 (lần chạy thử 12h00) đặt vào ngày 2026-12-03.",
+  "hang": [
+    ["Ngày","Mã lần chạy","Mã loại giá","Loại giá","Mua vào","Bán ra","Đơn vị","Giờ cập nhật trên trang","Nguồn","Nguồn thay thế","Link","Đối chiếu: mua vào","Đối chiếu: bán ra","Nguồn đối chiếu","Ghi chú"],
+    ["2026-12-03","2026-12-03-01","sjc_mieng","Vàng miếng SJC","133500000","137500000","đồng/lượng","2026-12-03 08:33","SJC","Không","","133500000","137500000","DOJI",""],
+    ["2026-12-03","2026-12-03-01","nhan_sjc","Vàng nhẫn SJC 9999","133300000","137300000","đồng/lượng","","SJC","Không","","","","",""],
+    ["2026-12-03","2026-12-03-01","nhan_doji","Vàng nhẫn DOJI 9999","131000000","136000000","đồng/lượng","","DOJI","Không","","","","",""],
+    ["2026-12-02","2026-12-02-01","nhan_btmc","Vàng nhẫn Bảo Tín Minh Châu 9999","130900000","135900000","đồng/lượng","","Bảo Tín Minh Châu","Không","","","","",""],
+    ["2026-12-03","2026-12-03-01","the_gioi","Giá vàng thế giới (giao ngay)","3674","3676","USD/oz","","Kitco","Không","","","3674.767","DOJI",""],
+    ["2026-12-03","2026-12-03-01","ty_gia_usd","Tỷ giá USD/VND","","26350","đồng/USD","","Vietcombank","Không","","","","",""]
+  ]
+}

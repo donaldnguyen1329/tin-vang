@@ -1,0 +1,38 @@
+# =====================================================================
+# TIN VÀNG – TÀI KHOẢN RIÊNG CỦA MÁY NÀY (mẫu)
+#
+# Cách dùng: chép file này thành config/tai-khoan.yaml (cùng thư mục) rồi
+# điền. File tai-khoan.yaml KHÔNG lên GitHub (.gitignore), mỗi người một file.
+# Code đọc config/settings.yaml (dùng chung) rồi đè lên bằng file này.
+#
+# KHÔNG ghi API key, mật khẩu, token vào đây (quy tắc 8 CLAUDE.md).
+# HeyGen, Google Drive / Sheets / Docs nối qua connector trong app Claude,
+# không cần key. Cách lấy từng ID: SETUP.md, bước 5.
+# =====================================================================
+
+# Người cài / người duyệt bản này (chỉ để ghi nhận, Claude xưng hô).
+nguoi_phu_trach:
+  ten: "CHƯA CÓ"
+
+# Lịch riêng (đè lên mặc định trong settings.yaml). Sửa thì sửa luôn lịch
+# trong app Claude (SETUP.md, bước 8) cho khớp.
+lich_chay:
+  gio_chay: "08:00"
+  ngay_chay: [0, 1, 2, 3, 4]          # 0 = Thứ 2 ... 6 = Chủ nhật
+
+video:
+  heygen:
+    tai_khoan: "CHƯA CÓ"               # email tài khoản HeyGen của bạn (chỉ để nhớ)
+    avatar_look_id: "CHƯA CÓ"          # ID look (avatar) người dẫn trên HeyGen
+    giong_doc_id: "CHƯA CÓ"            # ID giọng đọc trên HeyGen
+  tu_lieu:
+    nguoi_dan_huyk: "CHƯA CÓ"          # thường = avatar_look_id
+    nguoi_dan_xuong: "CHƯA CÓ"         # thường = avatar_look_id
+
+noi_giao:
+  drive_thu_muc_goc_id: "CHƯA CÓ"      # ID thư mục "TinVang" trên Drive của bạn
+  sheet_id: "CHƯA CÓ"                  # ID Sheet "Tin Vàng – Nhật ký" của bạn
+  # Nơi giao bản chạy thử ("chạy thử bản tin vàng"), để không lẫn với bản thật.
+  thu:
+    drive_thu_muc_goc_id: "CHƯA CÓ"    # thư mục "TinVang (THỬ)"
+    sheet_id: "CHƯA CÓ"                # Sheet "Tin Vàng – Nhật ký (THỬ)"

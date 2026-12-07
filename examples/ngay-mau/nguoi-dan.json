@@ -1,0 +1,102 @@
+{
+ "phien_ban_mau": "1.0",
+ "ngay": "2026-12-04",
+ "ma_lan_chay": "2026-12-04-thu",
+ "dung_luc": "2026-12-06T21:40:00+07:00",
+ "ket_qua": "da_dung",
+ "dong_trang_thai": "Đã dựng · HeyGen · 51,2 giây · 1080×1920",
+ "cong_cu": "heygen",
+ "heygen": {
+  "video_id": "0000000000000000000000000000a001",
+  "link": "https://app.heygen.com/videos/0000000000000000000000000000a001",
+  "link_tai": null,
+  "avatar_look_id": "look_mau_0001",
+  "giong_doc_id": "giong_mau_0001",
+  "bo_may_doc": "heygen_voice"
+ },
+ "file_clip": "nguoi-dan.mp4",
+ "file_phu_de_srt": null,
+ "khung_hinh": "9:16",
+ "do_phan_giai": "1080x1920",
+ "thoi_luong_giay": 51.2,
+ "toc_do_doc_thuc": 4.56,
+ "canh": [
+  {
+   "so_thu_tu": 1,
+   "ma_nhip": "hook",
+   "bat_dau_giay": 0.28,
+   "ket_thuc_giay": 6.2,
+   "cach_tinh": "theo_khoang_lang"
+  },
+  {
+   "so_thu_tu": 2,
+   "ma_nhip": "gia_hien_tai",
+   "bat_dau_giay": 6.73,
+   "ket_thuc_giay": 19.79,
+   "cach_tinh": "theo_khoang_lang"
+  },
+  {
+   "so_thu_tu": 3,
+   "ma_nhip": "the_gioi_chenh_lech",
+   "bat_dau_giay": 20.31,
+   "ket_thuc_giay": 29.01,
+   "cach_tinh": "theo_khoang_lang"
+  },
+  {
+   "so_thu_tu": 4,
+   "ma_nhip": "insight",
+   "bat_dau_giay": 29.49,
+   "ket_thuc_giay": 40.54,
+   "cach_tinh": "theo_khoang_lang"
+  },
+  {
+   "so_thu_tu": 5,
+   "ma_nhip": "goc_nhin_huyk",
+   "bat_dau_giay": 41.07,
+   "ket_thuc_giay": 49.26,
+   "cach_tinh": "theo_khoang_lang"
+  },
+  {
+   "so_thu_tu": 6,
+   "ma_nhip": "ket",
+   "bat_dau_giay": 49.56,
+   "ket_thuc_giay": 51.2,
+   "cach_tinh": "theo_khoang_lang"
+  }
+ ],
+ "can_duyet": [
+  "HeyGen không trả file .srt: mốc cảnh tính theo khoảng lặng trong tiếng."
+ ],
+ "tu_kiem": [
+  {
+   "cau": 1,
+   "dat": true,
+   "ghi_chu": "bai-doc.txt khớp loi_doc ghép"
+  },
+  {
+   "cau": 2,
+   "dat": true,
+   "ghi_chu": "1080x1920, cần 9:16"
+  },
+  {
+   "cau": 3,
+   "dat": true,
+   "ghi_chu": "có tiếng"
+  },
+  {
+   "cau": 4,
+   "dat": true,
+   "ghi_chu": "6 cảnh, cảnh cuối kết thúc 51,20 / clip 51,20 giây"
+  },
+  {
+   "cau": 5,
+   "dat": true,
+   "ghi_chu": "không phụ đề, không logo HeyGen (video thử 06-12)"
+  },
+  {
+   "cau": 6,
+   "dat": true,
+   "ghi_chu": "51,2 giây, khoảng 45–90"
+  }
+ ]
+}

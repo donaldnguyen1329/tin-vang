@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tin-vang/schemas/video.schema.json",
+  "title": "Phiếu video.json – bước 5b ghi video hoàn chỉnh",
+  "description": "Bản 1.0 (07-12-2026, phiên B cài repo). hau_ki.py kiem (hoặc ghi-loi) ghi. Bước 6 đọc: video, dòng trạng thái, can_duyet, kiểm số. Schema chỉ giữ hình dạng phiếu.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["phien_ban_mau", "ngay", "ma_lan_chay", "dung_luc", "ket_qua", "dong_trang_thai", "bo_dung", "phong_cach", "file_video", "thoi_luong_giay", "khung_hinh", "do_phan_giai", "cach_tinh_moc", "so_tren_man_hinh", "anh_kiem", "can_duyet", "tu_kiem"],
+  "properties": {
+    "phien_ban_mau": { "const": "1.0" },
+    "ngay": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "ma_lan_chay": { "type": ["string", "null"] },
+    "dung_luc": { "type": "string", "format": "date-time" },
+    "ket_qua": { "enum": ["da_dung", "khong_dung"] },
+    "dong_trang_thai": { "type": "string", "minLength": 1 },
+    "bo_dung": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+    "phong_cach": { "type": "string" },
+    "file_video": { "type": ["string", "null"] },
+    "thoi_luong_giay": { "type": ["number", "null"] },
+    "khung_hinh": { "type": ["string", "null"], "pattern": "^\\d+:\\d+$" },
+    "do_phan_giai": { "type": ["string", "null"], "pattern": "^\\d+x\\d+$" },
+    "cach_tinh_moc": { "enum": ["theo_phu_de", "theo_khoang_lang", "uoc_tinh", null] },
+    "so_tren_man_hinh": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["canh", "chuoi", "o_goc", "so_chay", "xuat_hien", "dung_yen_tu", "ket_thuc", "dat"],
+        "properties": {
+          "canh": { "type": "integer", "minimum": 1 },
+          "chuoi": { "type": "string", "minLength": 1, "description": "Chuỗi số hiện trên màn hình, kiểu Việt." },
+          "o_goc": { "type": "string", "description": "Đường dẫn ô gốc trong kich-ban.json." },
+          "so_chay": { "type": "boolean" },
+          "xuat_hien": { "type": "number" },
+          "dung_yen_tu": { "type": "number" },
+          "ket_thuc": { "type": "number" },
+          "dat": { "type": "boolean" }
+        }
+      }
+    },
+    "anh_kiem": { "type": "array", "items": { "type": "string" } },
+    "can_duyet": { "type": "array", "items": { "type": "string" } },
+    "tu_kiem": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["cau", "dat", "ghi_chu"],
+        "properties": {
+          "cau": { "type": "integer", "minimum": 1 },
+          "dat": { "type": ["boolean", "null"], "description": "null = chưa xem (phần Claude xem bằng mắt)." },
+          "ghi_chu": { "type": ["string", "null"] }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "ket_qua": { "const": "da_dung" } } },
+      "then": {
+        "properties": {
+          "file_video": { "type": "string" }, "thoi_luong_giay": { "type": "number" },
+          "do_phan_giai": { "type": "string" }, "tu_kiem": { "minItems": 6 }
+        }
+      }
+    }
+  ]
+}

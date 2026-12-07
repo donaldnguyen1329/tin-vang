@@ -1,0 +1,378 @@
+# =====================================================================
+# TIN VÀNG – BẢNG ĐIỀU KHIỂN CHUNG (config/settings.yaml)
+# Phiên bản: v5 – 07-12-2026 (phiên B: thành khung dùng chung. Tài khoản, ID
+#   HeyGen/Drive/Sheet và lịch riêng chuyển sang config/tai-khoan.yaml của
+#   từng người; mỗi người cài trên máy mình, dùng tài khoản mình)
+#   v4 – 07-12-2026 (phiên A cài repo: ghép mục video phiên 5a/5b,
+#   bổ sung phiên 6 (noi_giao) và phiên 7 (lich_chay))
+#   v3 – 04-12-2026 (phiên skill 2: chốt ngưỡng kiểm tra)
+#   v2 – 04-12-2026 (phiên skill 1: chốt nguồn giá sau chạy thử)
+#
+# File này chứa thông số DÙNG CHUNG mà nhiều bước cùng dùng (nguồn giá,
+# ngưỡng, quy đổi, định dạng video). Lần chạy hằng ngày chỉ ĐỌC, không tự sửa.
+#
+# HAI FILE CẤU HÌNH:
+#   config/settings.yaml   – file này, dùng chung, có trên GitHub.
+#   config/tai-khoan.yaml  – của riêng từng người / từng máy, KHÔNG lên GitHub
+#                            (.gitignore). Chép từ config/tai-khoan.mau.yaml rồi
+#                            điền: ID HeyGen (look, giọng), ID thư mục Drive,
+#                            ID Sheet, giờ / ngày chạy riêng. Xem SETUP.md.
+#   Code đọc settings.yaml rồi đè lên bằng tai-khoan.yaml (cùng tên khóa).
+#   Khóa nào có trong tai-khoan.yaml thì giá trị ở đó thắng.
+#   Trong các SKILL.md, "settings.yaml > video.heygen.avatar_look_id" v.v.
+#   nghĩa là giá trị sau khi đã gộp 2 file.
+#
+# Một thông số chỉ được đưa vào file này khi đạt ít nhất 1 trong 3 điều kiện:
+#   1. Code (validate.py) đọc nó.
+#   2. Từ 2 bước trở lên dùng nó.
+#   3. Là ID / tài khoản của công cụ bên ngoài (HeyGen, Drive, Sheet, GitHub)
+#      -> loại này nằm ở tai-khoan.yaml, không ở đây.
+# Không đạt điều kiện nào thì để trong SKILL.md của bước dùng nó.
+#   Ví dụ: độ dài video -> skill 4; cách đọc từng trang giá, phạm vi tin
+#          -> skill 1; giọng văn -> van-mau.md của skill 3 và 4.
+#
+# Nhãn trong ghi chú:
+#   [ĐÃ CHỐT]  Người phụ trách đã quyết, chỉ đổi khi người phụ trách yêu cầu.
+#   [ĐÃ KIỂM]  Đã chạy thử đọc được ngày 04-12-2026.
+#   [TẠM]      Đặt để chạy thử, sẽ chốt sau vài ngày chạy thật.
+#   [CHƯA CÓ]  Người phụ trách sẽ cung cấp, hoặc Claude tạo ở lần chạy thử đầu.
+# Nhóm thông số:
+#   (người phụ trách quyết định) / (người phụ trách cung cấp) / (Claude đặt tạm)
+# "Người phụ trách" = người cài và dùng bản này trên máy của mình (chỉnh cấu
+# hình, duyệt video). Ghi chú ngày tháng (04-12, 07-12...) là lúc quyết định
+# ở bản gốc.
+# =====================================================================
+
+
+# ---------------------------------------------------------------------
+# 1. LỊCH CHẠY  – skill tổng và scheduled task đọc
+# ---------------------------------------------------------------------
+lich_chay:
+  # Giờ scheduled task bắt đầu chạy. Mặc định; mỗi người đặt lại trong
+  # tai-khoan.yaml > lich_chay.gio_chay theo lịch của mình. [TẠM]
+  # Chạy thử 04-12: SJC ghi "Cập nhật lúc 08:33". Chốt sau vài ngày theo dõi.
+  gio_chay: "08:00"
+
+  # Mốc giờ cần có video. (người phụ trách quyết định) [ĐÃ CHỐT]
+  gio_giao_muc_tieu: "09:00"
+
+  # Quá gio_giao_muc_tieu mà chưa xong thì làm gì. (người phụ trách quyết định) [ĐÃ CHỐT]
+  #   van_lam_ghi_giao_tre : vẫn làm tiếp, ghi "giao trễ" vào tab Lần chạy.
+  khi_qua_gio: van_lam_ghi_giao_tre
+
+  # Ngày chạy theo lịch. 0 = Thứ 2 ... 6 = Chủ nhật. Mặc định; mỗi người đặt
+  # lại trong tai-khoan.yaml > lich_chay.ngay_chay. (quyết định 07-12)
+  # Thứ 7, Chủ nhật thị trường thế giới nghỉ, Kitco không có giá mới -> bước 2 sẽ dừng.
+  # Gọi tay thì chạy mọi ngày.
+  ngay_chay: [0, 1, 2, 3, 4]
+
+  # Chạy ở đâu. [ĐÃ CHỐT 07-12]
+  #   may_cua_nguoi_cai : mỗi bản cài chạy trên máy tính của chính người cài
+  #   (app Claude, trình duyệt trong app đọc đủ 5 trang – cần IP Việt Nam),
+  #   dùng tài khoản HeyGen / Google của người đó (tai-khoan.yaml). Không có
+  #   lịch đám mây. Máy không bật lúc tới giờ thì hôm đó không chạy; người
+  #   phụ trách gọi tay khi mở máy. Nhiều người cài thì mỗi người một Drive,
+  #   một Sheet riêng: KHÔNG dùng chung một Sheet giữa 2 máy cùng chạy lịch.
+  noi_chay: may_cua_nguoi_cai
+
+  # Lần chạy dở (lan-chay.json chưa có ket_thuc) quá số phút này (tính từ lúc
+  # bắt đầu) thì coi là bị ngắt (máy ngủ, gập máy, app đóng). Lần chạy thường:
+  # tối đa ~30 phút chờ giá + ~25 phút làm. (Claude đặt tạm) [TẠM]
+  dang_chay_qua_phut: 90
+
+  # Thư mục (trong repo) chứa thư mục làm việc của các lần chạy:
+  # <thu_muc>/<ngay>/<ma_lan_chay>/. Bản gốc video nằm ở đây (người duyệt đăng bằng
+  # bản gốc). Chưa có luật dọn. Không đưa lên GitHub (.gitignore). [TẠM]
+  thu_muc_lan_chay: "lan-chay"
+
+
+# ---------------------------------------------------------------------
+# 2. THỬ LẠI KHI GIÁ CHƯA CẬP NHẬT  – skill tổng, bước 2 đọc
+# ---------------------------------------------------------------------
+thu_lai_gia_chua_cap_nhat:
+  # (người phụ trách quyết định) [ĐÃ CHỐT]
+  # Chạy 08:00 -> thử lại 08:10, 08:20, 08:30. Hết lượt vẫn chưa có giá
+  # mới thì dừng và báo người duyệt, theo quy tắc 2 của CLAUDE.md.
+  # Bước 2 phát hiện "chưa cập nhật"; skill tổng chờ rồi gọi lại bước 1.
+  # validate.py đọc so_lan: lan_quet > so_lan mà vẫn chưa cập nhật -> dừng.
+  so_lan: 3
+  cach_nhau_phut: 10
+
+  # Căn cứ để coi là "giá đã cập nhật hôm nay". (người phụ trách quyết định) [ĐÃ CHỐT]
+  #   gio_tren_trang : ngày cập nhật ghi trên trang, đổi về giờ Việt Nam,
+  #                    là hôm nay thì coi là giá mới, kể cả khi giá không đổi.
+  can_cu: gio_tren_trang
+
+  # Chỉ loại giá BẮT BUỘC chưa cập nhật mới làm cả lần chạy chờ thử lại.
+  # Loại không bắt buộc chưa cập nhật thì xử lý như thiếu: bỏ phần đó,
+  # vẫn làm video, ghi chú lên Sheet. (Claude đặt tạm, phiên skill 2) [TẠM]
+  # Cần theo dõi: lúc 8h BTMC và Vietcombank đã cập nhật chưa.
+  khong_bat_buoc_chua_cap_nhat: bo_qua
+
+
+# ---------------------------------------------------------------------
+# 3. QUY ĐỔI  – validate.py đọc
+# ---------------------------------------------------------------------
+quy_doi:
+  # Mọi giá vàng trong nước sau khi quy đổi lưu theo đơn vị này. [ĐÃ CHỐT]
+  # Bước 1 chép nguyên chuỗi số và đơn vị trên trang; validate.py đổi.
+  don_vi_luu_trong_nuoc: dong_tren_luong
+
+  # Hệ số đổi từ đơn vị trên trang sang đồng/lượng. validate.py đọc. [ĐÃ CHỐT]
+  he_so_ve_dong_tren_luong:
+    dong_tren_luong: 1
+    nghin_dong_tren_luong: 1000
+    nghin_dong_tren_chi: 10000         # x1000 đồng, x10 chỉ/lượng
+
+  # Hằng số vật lý dùng để đổi giá thế giới sang đồng/lượng. [ĐÃ CHỐT]
+  gram_moi_luong: 37.5
+  gram_moi_ounce: 31.1034768
+  chi_moi_luong: 10
+
+
+# ---------------------------------------------------------------------
+# 4. TRANG NGUỒN  – bước 1 (đọc) đọc
+# Mỗi trang ghi một lần. Cách đọc chi tiết từng trang (dòng nào, giờ ở đâu)
+# nằm ở skill 1: references/cach-doc-tung-trang.md.
+# doc_duoc_tren_dam_may: kết quả chạy thử 04-12. false = chỉ đọc được
+# bằng trình duyệt trên máy chạy.
+# ---------------------------------------------------------------------
+trang_nguon:
+  sjc:
+    ten: "SJC"
+    url: "https://sjc.com.vn/gia-vang-online"   # [ĐÃ KIỂM] trang chủ có bảng nhưng trống
+    doc_duoc_tren_dam_may: false                # Cloudflare chặn
+  doji:
+    ten: "DOJI"
+    url: "https://banggia.doji.vn/gold-price"   # [ĐÃ KIỂM] (người phụ trách cung cấp)
+    doc_duoc_tren_dam_may: true
+  btmc:
+    ten: "Bảo Tín Minh Châu"
+    url: "https://btmc.vn/"                     # [ĐÃ KIỂM] (người phụ trách cung cấp)
+    doc_duoc_tren_dam_may: false                # quá thời gian chờ
+  kitco:
+    ten: "Kitco"
+    url: "https://www.kitco.com/price"          # [ĐÃ KIỂM] (người phụ trách cung cấp)
+    doc_duoc_tren_dam_may: true
+  vietcombank:
+    ten: "Vietcombank"
+    url: "https://www.vietcombank.com.vn/vi-VN/KHCN/Cong-cu-tien-ich/Ty-gia"  # [ĐÃ KIỂM]
+    doc_duoc_tren_dam_may: chua_thu
+
+
+# ---------------------------------------------------------------------
+# 5. LOẠI GIÁ  – bước 1 (lấy), bước 2 (đối chiếu), bước 6 (tab Giá) đọc
+#
+# bat_buoc: true  -> thiếu thì skill 2 dừng cả lần chạy (quy tắc 2 CLAUDE.md).
+# bat_buoc: false -> thiếu thì vẫn làm video, bỏ phần đó, ghi chú lên Sheet.
+#
+# nguon: danh sách THEO THỨ TỰ ƯU TIÊN (người phụ trách quyết định 04-12).
+#   Bước 1 lấy nguồn đầu tiên đọc được làm số chính. Nguồn đứng sau nguồn
+#   đầu danh sách là "nguồn thay thế": bản tin phải nói rõ giá của tiệm nào.
+# doi_chieu: nguồn thứ hai để bắt lỗi đọc nhầm (người phụ trách quyết định 04-12:
+#   dùng chéo các trang được cung cấp; bỏ webgia.com và goldprice.org).
+#   Bước 1 lấy đối chiếu ở nguồn đầu tiên trong danh sách này mà KHÁC
+#   trang đã dùng làm số chính.
+# dong: tên dòng đúng như trên trang (chữ hoa/thường như trang ghi).
+# don_vi: đơn vị của con số trên trang, mã khớp quy_doi.he_so_ve_dong_tren_luong.
+# lay_chieu: [mua_vao, ban_ra] cho mọi loại (người phụ trách quyết định) [ĐÃ CHỐT]
+# ---------------------------------------------------------------------
+loai_gia:
+
+  - ma: sjc_mieng
+    ten_hien_thi: "Vàng miếng SJC"
+    bat_buoc: true                                   # [ĐÃ CHỐT]
+    lay_chieu: [mua_vao, ban_ra]
+    nguon:                                           # [ĐÃ KIỂM]
+      - { trang: sjc,  dong: "VÀNG SJC 1L, 10L, 1KG", don_vi: dong_tren_luong }
+      - { trang: doji, dong: "VÀNG MIẾNG SJC",        don_vi: nghin_dong_tren_chi }
+      - { trang: btmc, dong: "VÀNG MIẾNG SJC",        don_vi: nghin_dong_tren_chi }
+    doi_chieu:
+      - { trang: doji, dong: "VÀNG MIẾNG SJC",        don_vi: nghin_dong_tren_chi }
+      - { trang: btmc, dong: "VÀNG MIẾNG SJC",        don_vi: nghin_dong_tren_chi }
+    # Giá mua vào SJC miếng mỗi tiệm khác nhau (04-12: BTMC mua thấp hơn
+    # SJC 2,6tr) nên bước 2 chỉ đối chiếu chiều bán ra (xem kiem_tra).
+    # Khu vực Hồ Chí Minh: trang gia-vang-online không chia khu vực (04-12).
+
+  - ma: nhan_sjc
+    ten_hien_thi: "Vàng nhẫn SJC 9999"
+    bat_buoc: false
+    lay_chieu: [mua_vao, ban_ra]
+    nguon:
+      - { trang: sjc, dong: "VÀNG NHẪN SJC 99,99% 1 CHỈ, 2 CHỈ, 5 CHỈ", don_vi: dong_tren_luong }
+    doi_chieu: []                                    # không trang nào khác bán nhẫn SJC
+
+  - ma: nhan_doji
+    ten_hien_thi: "Vàng nhẫn DOJI 9999"
+    bat_buoc: false
+    lay_chieu: [mua_vao, ban_ra]
+    nguon:
+      - { trang: doji, dong: "NHẪN TRÒN 9999 HƯNG THỊNH VƯỢNG", don_vi: nghin_dong_tren_chi }
+    doi_chieu: []
+
+  - ma: nhan_btmc
+    ten_hien_thi: "Vàng nhẫn Bảo Tín Minh Châu 9999"
+    bat_buoc: false
+    lay_chieu: [mua_vao, ban_ra]
+    nguon:
+      # Tên dòng thật trên trang (khác bản v1 "Vàng Rồng Thăng Long"). [ĐÃ KIỂM]
+      - { trang: btmc, dong: "NHẪN TRÒN TRƠN BẢO TÍN MINH CHÂU", don_vi: nghin_dong_tren_chi }
+    doi_chieu: []
+
+  - ma: the_gioi
+    ten_hien_thi: "Giá vàng thế giới (giao ngay)"
+    bat_buoc: true                                   # [ĐÃ CHỐT]
+    # quyết định 04-12: lấy cả 2 giá. Bid ghi vào mua_vao, Ask ghi vào
+    # ban_ra. Nói giá nào trong bản tin do skill 3 quyết.
+    lay_chieu: [mua_vao, ban_ra]
+    nguon:
+      - { trang: kitco, dong: "Gold", don_vi: usd_tren_ounce }
+    doi_chieu:
+      # DOJI chỉ có 1 giá thế giới (không chia Bid/Ask) và có thể cập nhật
+      # chậm hơn Kitco vài giờ (04-12: DOJI 04:46, Kitco 11:47).
+      - { trang: doji, dong: "VÀNG", don_vi: usd_tren_ounce }
+
+  - ma: ty_gia_usd
+    ten_hien_thi: "Tỷ giá USD/VND"
+    # Chỉ dùng để tính chênh lệch trong nước – thế giới. Bản tin KHÔNG đọc.
+    bat_buoc: false                                  # [ĐÃ CHỐT]
+    lay_chieu: [ban_ra]                              # Vietcombank bán ra [ĐÃ CHỐT]
+    nguon:
+      - { trang: vietcombank, dong: "USD", don_vi: dong_tren_usd }
+    doi_chieu: []                                    # (Claude đặt tạm) chưa có nguồn thứ hai
+
+
+# ---------------------------------------------------------------------
+# 6. NGƯỠNG KIỂM TRA  – validate.py (bước 2) đọc
+# Rà lại ở phiên skill 2 (04-12) theo nguồn mới.
+# ---------------------------------------------------------------------
+kiem_tra:
+  # --- Giá trong nước: số chính so với số đối chiếu (tiệm khác) ---
+  # Chỉ so chiều bán ra: giá mua vào mỗi tiệm tự đặt, lệch cả triệu là
+  # bình thường. Bán ra SJC miếng gần như giống nhau giữa các tiệm.
+  # Lệch quá ngưỡng -> DỪNG. (người phụ trách quyết định 04-12) [ĐÃ CHỐT]
+  doi_chieu_trong_nuoc_theo_chieu: [ban_ra]
+  lech_trong_nuoc_toi_da_dong_tren_luong: 500000
+
+  # --- Giá thế giới: Kitco (điểm giữa Bid/Ask) so với ô giá thế giới DOJI ---
+  # Ngưỡng theo độ trễ giữa 2 giờ cập nhật (người phụ trách quyết định 04-12) [ĐÃ CHỐT]:
+  #   cách nhau <= the_gioi_gan_nhau_toi_da_phut  -> lệch > 0,3% thì DỪNG
+  #   cách nhau xa hơn (hoặc thiếu giờ)           -> lệch > 1,5% thì DỪNG
+  # Mức 1,5% vẫn bắt được lỗi đọc nhầm lớn (lấy giá bạc, sai đơn vị,
+  # lấy ô thay đổi) mà không dừng oan khi DOJI chưa cập nhật.
+  lech_the_gioi_toi_da_phan_tram: 0.3
+  the_gioi_gan_nhau_toi_da_phut: 120
+  lech_the_gioi_toi_da_phan_tram_khi_tre: 1.5
+
+  # Tỷ giá: hiện không có nguồn đối chiếu; giữ để dùng khi có. [TẠM]
+  lech_ty_gia_toi_da_phan_tram: 0.5
+
+  # --- Biến động bất thường so với giá hôm trước (lấy ở tab Giá) ---
+  # Vượt ngưỡng: VẪN LÀM video, gắn cờ "kiểm tra kỹ trước khi đăng".
+  # Áp cho mọi loại giá: nhẫn và tỷ giá không có đối chiếu nên đây là
+  # lớp bắt lỗi đọc nhầm duy nhất của chúng. (người phụ trách quyết định 04-12) [ĐÃ CHỐT]
+  bien_dong_canh_bao_phan_tram: 3
+  bien_dong_ap_dung_cho: [sjc_mieng, nhan_sjc, nhan_doji, nhan_btmc, the_gioi, ty_gia_usd]
+  bien_dong_so_theo_chieu: ban_ra                    # [TẠM]
+
+  # --- So với hôm trước ---
+  # Chỉ so khi CÙNG NGUỒN. Hôm qua không có giá cùng nguồn thì lùi về
+  # ngày gần nhất có, tối đa so_hom_truoc_lui_toi_da_ngay ngày; không có
+  # thì không tính tăng/giảm. Không bao giờ so giá 2 tiệm với nhau.
+  # (người phụ trách quyết định 04-12) [ĐÃ CHỐT]
+  so_hom_truoc_lui_toi_da_ngay: 7
+
+  # --- Giờ cập nhật không ghi ngày (Kitco) ---
+  # Ngày lấy theo lúc đọc. Trong khung thị trường thế giới nghỉ cuối tuần
+  # (giờ Việt Nam) thì không thể biết giá là của hôm nay -> coi như CHƯA
+  # cập nhật. Thứ: 0 = Thứ 2 ... 5 = Thứ 7, 6 = Chủ nhật.
+  # Thị trường đóng khoảng 4h–5h sáng Thứ 7, mở lại khoảng 5h–6h sáng Thứ 2
+  # (giờ VN, tùy giờ mùa hè Mỹ). Lấy khung rộng. (Claude đặt tạm) [TẠM]
+  # Ngày lễ thị trường Mỹ không nằm trong khung này.
+  thi_truong_the_gioi_nghi:
+    tu: { thu: 5, gio: "04:00" }
+    den: { thu: 0, gio: "06:00" }
+
+
+# ---------------------------------------------------------------------
+# 7. VIDEO  – bước 4 (định dạng), 5a (người dẫn), 5b (hậu kỳ) đọc
+# ---------------------------------------------------------------------
+video:
+  cong_cu: heygen                       # công cụ dựng người dẫn (5a) (người phụ trách quyết định) [ĐÃ CHỐT]
+  kieu_nguoi_dan: avatar_co_san         # (người phụ trách quyết định) [ĐÃ CHỐT cho MVP]
+  ngon_ngu: vi
+
+  # Định dạng dùng hằng ngày. Skill 4 đọc file
+  # 4-viet-kich-ban/references/dinh-dang/<dinh_dang>.md (khung hình, độ dài, cảnh).
+  # (người phụ trách quyết định 04-12) [ĐÃ CHỐT]
+  dinh_dang: doc-9x16
+
+  # HeyGen – 5a đọc. Một look cho mọi cảnh, nền có sẵn của look.
+  # Tài khoản, avatar_look_id, giong_doc_id: ở tai-khoan.yaml > video.heygen
+  # (mỗi người dùng tài khoản HeyGen của mình, cách lấy ID: SETUP.md).
+  # API key KHÔNG bao giờ ghi ở đây hay ở tai-khoan.yaml (quy tắc 8 CLAUDE.md).
+  heygen:
+    bo_may_doc: heygen_voice                             # [ĐÃ KIỂM 06-12]
+
+  # Mã tư liệu (skill 4, kieu-canh.md) -> ID trên công cụ. Bước 5 đọc.
+  #   KHÔNG DÙNG : không cần trên HeyGen, bộ dựng 5b tự vẽ phần này.
+  #   CHƯA CÓ    : chưa có tư liệu; bước 5 bỏ qua (nền trơn / bỏ ảnh).
+  # nguoi_dan_huyk, nguoi_dan_xuong là ID look HeyGen: ở tai-khoan.yaml >
+  # video.tu_lieu (thường cùng ID với video.heygen.avatar_look_id; chốt 06-12).
+  tu_lieu:
+    nen_toi: "KHÔNG DÙNG"
+    anh_thoi_vang: "CHƯA CÓ"                             # ưu tiên ảnh HuyK tự chụp
+    icon_dau_hoi: "KHÔNG DÙNG"
+
+  # Hậu kỳ – 5b đọc. Bộ dựng dùng hằng ngày: 5b-hau-ki/references/bo-dung/<bo_dung>.md
+  # Đổi bộ dựng mặc định: chỉ người phụ trách duyệt. (duyệt 06-12) [ĐÃ CHỐT]
+  hau_ki:
+    bo_dung: wallstreet
+    # Phong cách của bộ dựng (lựa chọn thẩm mỹ là của từng bộ dựng).
+    # wallstreet: nền tối + vàng kim #e3b341, giữ dải đen dưới, có số chạy,
+    # chưa nhạc nền. Màu chưa chốt. [TẠM]
+    phong_cach: mac_dinh
+
+
+# ---------------------------------------------------------------------
+# 8. NƠI GIAO  – skill tổng, bước 2, bước 6 đọc
+# ---------------------------------------------------------------------
+noi_giao:
+  # ID thư mục Drive và ID Sheet: ở tai-khoan.yaml > noi_giao (drive_thu_muc_goc_id,
+  # sheet_id, và bản thử: thu.drive_thu_muc_goc_id, thu.sheet_id). Mỗi người
+  # dùng Drive / Sheet của mình; Claude tạo giúp ở lần cài đầu (SETUP.md).
+  drive_thu_muc_goc_ten: "TinVang"
+  sheet_ten: "Tin Vàng – Nhật ký"
+  sheet_tab_gia: "Giá"                  # cột: xem cot-tab-gia (chốt 04-12)
+  sheet_tab_lan_chay: "Lần chạy"        # cột: 6-giao-hang/references/cot-tab-lan-chay.md
+  # Tên cột tab Giá mà bước 2 đọc (bước 6 ghi). Phải khớp đúng dòng tiêu đề.
+  cot_tab_gia:
+    ngay: "Ngày"
+    ma_loai_gia: "Mã loại giá"
+    mua_vao: "Mua vào"
+    ban_ra: "Bán ra"
+    nguon: "Nguồn"
+
+  # Video trên Drive: chỉ bản nén; bản gốc chỉ giữ trên máy chạy.
+  # Mỗi lần chạy, bước 6 bỏ vào thùng rác các file mp4 dưới thư mục gốc cũ hơn
+  # số ngày này. Google giữ thùng rác thêm 30 ngày. JSON và Google Doc giữ mãi.
+  # (người phụ trách quyết định 07-12) [ĐÃ CHỐT]
+  video_giu_ngay: 15
+
+  # Mức nén video gửi chat + Drive. Nén thử 07-12 trên video 5b 52,2 giây
+  # (62,6 MB), FFmpeg H.264 preset veryfast: crf 27 -> 6,3 MB; crf 31 -> 3,8 MB.
+  nen_video:
+    giu_do_phan_giai: true              # 1080x1920 như bước 5b xuất
+    preset: veryfast
+    crf: 27                             # chốt mức A (6,3 MB) ngày 07-12 [ĐÃ CHỐT]
+    tieng_kbps: 128
+    toi_da_mb: 25                       # vượt thì nén lại crf +4 một lần, vẫn vượt thì ghi can_duyet
+
+
+# ---------------------------------------------------------------------
+# 9. REPO
+# ---------------------------------------------------------------------
+repo:
+  github_tai_khoan: "donaldnguyen1329"  # bản gốc (chốt 07-12) [ĐÃ CHỐT]
+  github_ten_repo: "tin-vang"
+  che_do: private                       # [ĐÃ CHỐT]

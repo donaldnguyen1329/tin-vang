@@ -1,0 +1,3 @@
+# Thư viện Python của repo Tin Vàng (cài vào .venv: xem SETUP.md hoặc chạy bash cai-dat.sh)
+PyYAML>=6.0
+jsonschema>=3.2

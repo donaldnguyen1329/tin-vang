@@ -1,0 +1,194 @@
+{
+  "phien_ban_mau": "1.0",
+  "ngay": "2026-12-04",
+  "ma_lan_chay": "2026-12-04-thu",
+  "viet_luc": "2026-12-04T14:16:00+07:00",
+  "ket_qua": "da_viet",
+  "dong_trang_thai": "Đã viết · insight: chuỗi ngày (vàng miếng giảm 5 ngày liên tiếp) · 2 phương án dự phòng",
+  "title": "Giá vàng hôm nay sáng 04/12: vàng miếng SJC giảm 5 ngày liên tiếp",
+  "insight": {
+    "ma": "chuoi_ngay",
+    "ma_loai_gia": "sjc_mieng",
+    "so_dung": [
+      "kiem_tra.gia[sjc_mieng].moc_so_sanh.chuoi_ngay.ban_ra.hien_thi"
+    ]
+  },
+  "phuong_an_du_phong": [
+    {
+      "ma": "so_dau_tuan",
+      "title": "Giá vàng hôm nay sáng 04/12: vàng miếng SJC giảm 5 triệu đồng/lượng từ đầu tuần",
+      "cau_hoi_nhip_4": "Từ đầu tuần đến nay vàng miếng đi thế nào? Giá bán ra giảm 5 triệu đồng/lượng (3,56%); còn so với đầu tháng là giảm 4,5 triệu đồng/lượng (3,21%).",
+      "so_dung": [
+        "kiem_tra.gia[sjc_mieng].moc_so_sanh.dau_tuan.hien_thi.thay_doi_ban_ra",
+        "kiem_tra.gia[sjc_mieng].moc_so_sanh.dau_thang.hien_thi.thay_doi_ban_ra"
+      ]
+    },
+    {
+      "ma": "so_dau_thang",
+      "title": "Giá vàng hôm nay sáng 04/12: vàng miếng SJC giảm 4,5 triệu đồng/lượng so với đầu tháng",
+      "cau_hoi_nhip_4": "So với đầu tháng, vàng miếng đang ở đâu? Giá bán ra giảm 4,5 triệu đồng/lượng (3,21%).",
+      "so_dung": [
+        "kiem_tra.gia[sjc_mieng].moc_so_sanh.dau_thang.hien_thi.thay_doi_ban_ra"
+      ]
+    }
+  ],
+  "cac_nhip": [
+    {
+      "ma": "hook",
+      "giay_goi_y": "0–3",
+      "loi": "Giá vàng hôm nay sáng 04/12: vàng miếng SJC giảm 5 ngày liên tiếp.",
+      "so_dung": [
+        "kiem_tra.gia[sjc_mieng].moc_so_sanh.chuoi_ngay.ban_ra.hien_thi"
+      ]
+    },
+    {
+      "ma": "gia_hien_tai",
+      "giay_goi_y": "3–15",
+      "loi": "Hiện tại, vàng miếng SJC mua vào 131,5 triệu đồng/lượng, bán ra 135,5 triệu đồng/lượng, giảm 2 triệu đồng/lượng (1,45%) so với hôm qua. Vàng nhẫn SJC 9999 mua vào 13,13 triệu đồng/chỉ, bán ra 13,53 triệu đồng/chỉ, giảm 200 nghìn đồng/chỉ (1,46%).",
+      "so_dung": [
+        "kiem_tra.gia[sjc_mieng].hien_thi.mua_vao",
+        "kiem_tra.gia[sjc_mieng].hien_thi.ban_ra",
+        "kiem_tra.gia[sjc_mieng].hien_thi.thay_doi_ban_ra",
+        "kiem_tra.gia[nhan_sjc].hien_thi_theo_chi.mua_vao",
+        "kiem_tra.gia[nhan_sjc].hien_thi_theo_chi.ban_ra",
+        "kiem_tra.gia[nhan_sjc].hien_thi_theo_chi.thay_doi_ban_ra"
+      ]
+    },
+    {
+      "ma": "the_gioi_chenh_lech",
+      "giay_goi_y": "15–25",
+      "loi": "Trên thị trường thế giới, giá vàng giao ngay ở mức 3.645,10 USD/ounce, giảm 30,90 USD/ounce (0,84%) so với hôm qua, quy đổi khoảng 115,8 triệu đồng/lượng, chưa gồm thuế phí. Vàng miếng SJC bán ra đang cao hơn 19,7 triệu đồng/lượng so với giá thế giới quy đổi.",
+      "so_dung": [
+        "kiem_tra.gia[the_gioi].hien_thi.ban_ra",
+        "kiem_tra.gia[the_gioi].hien_thi.thay_doi_ban_ra",
+        "kiem_tra.chenh_lech_trong_nuoc_the_gioi.hien_thi_the_gioi_quy_doi.ban_ra",
+        "kiem_tra.chenh_lech_trong_nuoc_the_gioi.theo_loai[sjc_mieng].hien_thi_ban_ra"
+      ]
+    },
+    {
+      "ma": "insight",
+      "giay_goi_y": "25–38",
+      "loi": "Sau 5 ngày giảm liên tiếp, vàng miếng SJC đã xuống bao nhiêu? Tính từ ngày 28/11, giá bán ra đã giảm 8 triệu đồng/lượng (5,57%), riêng từ đầu tuần là giảm 5 triệu đồng/lượng (3,56%).",
+      "so_dung": [
+        "kiem_tra.gia[sjc_mieng].moc_so_sanh.chuoi_ngay.ban_ra",
+        "kiem_tra.gia[sjc_mieng].moc_so_sanh.dau_tuan.hien_thi.thay_doi_ban_ra"
+      ]
+    },
+    {
+      "ma": "goc_nhin_huyk",
+      "giay_goi_y": "38–46",
+      "loi": "Theo kinh nghiệm làm nghề của HuyK, khi đọc bảng giá nên nhìn cả hai chiều mua vào và bán ra, vì khoảng cách giữa hai con số đó là phần người mua chịu ngay khi giao dịch.",
+      "so_dung": []
+    },
+    {
+      "ma": "ket",
+      "giay_goi_y": "46–50",
+      "loi": "Giá có thể còn đổi trong ngày. Theo dõi HuyK để có bản tin sáng mai.",
+      "so_dung": []
+    }
+  ],
+  "loi_ban_tin": "Giá vàng hôm nay sáng 04/12: vàng miếng SJC giảm 5 ngày liên tiếp. Hiện tại, vàng miếng SJC mua vào 131,5 triệu đồng/lượng, bán ra 135,5 triệu đồng/lượng, giảm 2 triệu đồng/lượng (1,45%) so với hôm qua. Vàng nhẫn SJC 9999 mua vào 13,13 triệu đồng/chỉ, bán ra 13,53 triệu đồng/chỉ, giảm 200 nghìn đồng/chỉ (1,46%). Trên thị trường thế giới, giá vàng giao ngay ở mức 3.645,10 USD/ounce, giảm 30,90 USD/ounce (0,84%) so với hôm qua, quy đổi khoảng 115,8 triệu đồng/lượng, chưa gồm thuế phí. Vàng miếng SJC bán ra đang cao hơn 19,7 triệu đồng/lượng so với giá thế giới quy đổi. Sau 5 ngày giảm liên tiếp, vàng miếng SJC đã xuống bao nhiêu? Tính từ ngày 28/11, giá bán ra đã giảm 8 triệu đồng/lượng (5,57%), riêng từ đầu tuần là giảm 5 triệu đồng/lượng (3,56%). Theo kinh nghiệm làm nghề của HuyK, khi đọc bảng giá nên nhìn cả hai chiều mua vào và bán ra, vì khoảng cách giữa hai con số đó là phần người mua chịu ngay khi giao dịch. Giá có thể còn đổi trong ngày. Theo dõi HuyK để có bản tin sáng mai.",
+  "bang_gia": [
+    {
+      "ma": "sjc_mieng",
+      "ten_hien_thi": "Vàng miếng SJC",
+      "nguon": "SJC",
+      "gio_cap_nhat": "2026-12-04 13:10",
+      "mua_vao": "131,5 triệu đồng/lượng",
+      "ban_ra": "135,5 triệu đồng/lượng",
+      "thay_doi_mua_vao": "giảm 2 triệu đồng/lượng (1,5%)",
+      "thay_doi_ban_ra": "giảm 2 triệu đồng/lượng (1,45%)"
+    },
+    {
+      "ma": "nhan_sjc",
+      "ten_hien_thi": "Vàng nhẫn SJC 9999",
+      "nguon": "SJC",
+      "gio_cap_nhat": "2026-12-04 13:10",
+      "mua_vao": "131,3 triệu đồng/lượng",
+      "ban_ra": "135,3 triệu đồng/lượng",
+      "thay_doi_mua_vao": "giảm 2 triệu đồng/lượng (1,5%)",
+      "thay_doi_ban_ra": "giảm 2 triệu đồng/lượng (1,46%)"
+    },
+    {
+      "ma": "nhan_doji",
+      "ten_hien_thi": "Vàng nhẫn DOJI 9999",
+      "nguon": "DOJI",
+      "gio_cap_nhat": "2026-12-04 14:09",
+      "mua_vao": "130,5 triệu đồng/lượng",
+      "ban_ra": "135,5 triệu đồng/lượng",
+      "thay_doi_mua_vao": null,
+      "thay_doi_ban_ra": null
+    },
+    {
+      "ma": "nhan_btmc",
+      "ten_hien_thi": "Vàng nhẫn Bảo Tín Minh Châu 9999",
+      "nguon": "Bảo Tín Minh Châu",
+      "gio_cap_nhat": "2026-12-04 13:12",
+      "mua_vao": "130,7 triệu đồng/lượng",
+      "ban_ra": "135,7 triệu đồng/lượng",
+      "thay_doi_mua_vao": null,
+      "thay_doi_ban_ra": null
+    },
+    {
+      "ma": "the_gioi",
+      "ten_hien_thi": "Giá vàng thế giới (giao ngay)",
+      "nguon": "Kitco",
+      "gio_cap_nhat": "2026-12-04 14:09",
+      "mua_vao": "3.643,10 USD/ounce",
+      "ban_ra": "3.645,10 USD/ounce",
+      "thay_doi_mua_vao": "giảm 30,90 USD/ounce (0,84%)",
+      "thay_doi_ban_ra": "giảm 30,90 USD/ounce (0,84%)"
+    }
+  ],
+  "dong_nguon": "Nguồn: bảng giá công bố của SJC lúc 13:10, DOJI lúc 14:09, Bảo Tín Minh Châu lúc 13:12; giá thế giới Kitco (giá Ask) lúc 14:09. Quy đổi theo tỷ giá bán ra Vietcombank 26.350 đồng/USD, chưa gồm thuế, phí.",
+  "can_duyet": [
+    "Phiếu kiểm thử: giá các ngày trước là số GIẢ LẬP (test/gia-hom-truoc-nhieu-ngay.json), không phải tab Giá thật."
+  ],
+  "tu_kiem": [
+    {
+      "cau": 1,
+      "dat": true,
+      "ghi_chu": "kiem_ban_tin.py"
+    },
+    {
+      "cau": 2,
+      "dat": true,
+      "ghi_chu": "kiem_ban_tin.py"
+    },
+    {
+      "cau": 3,
+      "dat": true,
+      "ghi_chu": null
+    },
+    {
+      "cau": 4,
+      "dat": true,
+      "ghi_chu": null
+    },
+    {
+      "cau": 5,
+      "dat": true,
+      "ghi_chu": null
+    },
+    {
+      "cau": 6,
+      "dat": true,
+      "ghi_chu": "Không có số mang cờ biến động."
+    },
+    {
+      "cau": 7,
+      "dat": true,
+      "ghi_chu": null
+    },
+    {
+      "cau": 8,
+      "dat": true,
+      "ghi_chu": null
+    },
+    {
+      "cau": 9,
+      "dat": true,
+      "ghi_chu": null
+    }
+  ]
+}

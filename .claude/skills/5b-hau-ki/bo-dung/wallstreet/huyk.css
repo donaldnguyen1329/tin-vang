@@ -1,0 +1,45 @@
+/* Bộ dựng wallstreet – phần chỉnh cho bản tin vàng HuyK (tiếng Việt). Không sửa file nào của skill gốc. */
+@font-face{font-family:HkNum;src:url(hk-fonts/Anton-Regular.ttf)}
+@font-face{font-family:HkHead;src:url(hk-fonts/Montserrat-VF.ttf);font-weight:100 900}
+@font-face{font-family:HkText;src:url(hk-fonts/Roboto-VF.ttf);font-weight:100 900}
+:root{--hk-gold:#e3b341;--hk-gold-hi:#ffe08a;--hk-ink:#fff;--hk-card:rgba(12,14,22,.80);--hk-line:rgba(227,179,65,.75)}
+
+/* phụ đề: chữ Việt có dấu, một dòng ~34 ký tự */
+#stage .sub{font-family:HkText,sans-serif!important;font-weight:800;font-size:56px;letter-spacing:0;line-height:1.22;-webkit-text-stroke:5px rgba(10,12,20,.95);paint-order:stroke fill}
+#stage .sub .lat{font-family:HkText,sans-serif;font-style:normal;font-weight:800;font-size:1em;margin:0}
+
+.hk-abs{position:absolute}
+.hk-pill{position:absolute;left:60px;top:140px;padding:10px 26px 9px;border-radius:32px;font:800 34px HkHead,sans-serif;letter-spacing:2px;color:#fff;background:var(--hk-card);box-shadow:0 0 0 2px var(--hk-line);white-space:nowrap}
+.hk-ctr{position:absolute;left:0;width:1080px;text-align:center}
+.hk-ctr .hk-pill{position:static;display:inline-block}
+.hk-src{position:absolute;left:60px;top:1236px;padding:6px 16px;border-radius:10px;font:600 26px HkText,sans-serif;letter-spacing:.5px;color:#ffffffd8;background:rgba(0,0,0,.55);white-space:nowrap}
+.hk-lab{position:absolute;left:0;width:1080px;text-align:center;font:900 46px HkHead,sans-serif;letter-spacing:1px;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.85);-webkit-text-stroke:2px rgba(10,12,20,.6);paint-order:stroke fill}
+.hk-big{position:absolute;left:0;width:1080px;text-align:center;font:400 240px/1 HkNum,sans-serif;color:var(--hk-gold);letter-spacing:2px;text-shadow:0 6px 0 #6b4c0c,0 14px 34px rgba(0,0,0,.7);white-space:nowrap}
+.hk-big u{text-decoration:none;font-size:.32em;color:#fff;margin-left:.25em;letter-spacing:1px;text-shadow:0 3px 14px rgba(0,0,0,.85)}
+.hk-sub2{display:inline-block;padding:10px 26px;border-radius:16px;font:700 40px HkText,sans-serif;color:#fff;background:var(--hk-card);box-shadow:0 0 0 2px var(--hk-line);white-space:nowrap}
+.hk-sub2 b{font:400 52px HkNum,sans-serif;color:var(--hk-gold);letter-spacing:1px;margin:0 .12em}
+
+/* bảng giá */
+.hk-bg{position:absolute;left:0;top:0;width:1080px;height:1574px;background-size:cover;background-position:50% 40%;filter:blur(18px) brightness(.38) saturate(.7);transform:scale(1.12)}
+.hk-tint{position:absolute;left:0;top:0;width:1080px;height:1574px;background:linear-gradient(180deg,rgba(8,10,18,.55),rgba(8,10,18,.25) 50%,rgba(8,10,18,.7))}
+.hk-h{position:absolute;left:60px;top:150px;font:900 72px HkHead,sans-serif;color:#fff;letter-spacing:1px}
+.hk-unit{position:absolute;left:62px;top:250px;font:600 30px HkText,sans-serif;color:#ffffffb8}
+.hk-th{position:absolute;top:318px;width:240px;text-align:right;font:800 32px HkHead,sans-serif;color:var(--hk-gold);letter-spacing:1px}
+.hk-row{position:absolute;left:44px;width:992px;height:180px;border-radius:22px;background:var(--hk-card);box-shadow:0 0 0 1.5px rgba(255,255,255,.14);overflow:hidden}
+.hk-row.hl{box-shadow:0 0 0 2.5px var(--hk-line)}
+.hk-row .nm{position:absolute;left:30px;top:26px;width:400px;font:800 36px/1.1 HkHead,sans-serif;color:#fff}
+.hk-row .tm{position:absolute;left:30px;bottom:24px;font:600 26px HkText,sans-serif;color:#ffffffa0}
+.hk-row .v{position:absolute;top:42px;width:240px;text-align:right;font:400 86px/1 HkNum,sans-serif;color:#fff}
+.hk-row .v.br{color:var(--hk-gold-hi)}
+.hk-note{position:absolute;left:60px;width:960px;font:700 34px HkText,sans-serif;color:#fff}
+.hk-fine{position:absolute;left:60px;width:960px;font:500 23px/1.3 HkText,sans-serif;color:#ffffffa8}
+
+/* câu hỏi */
+.hk-q{position:absolute;left:50px;top:130px;width:980px;padding:26px 34px;border-radius:24px;font:800 50px/1.2 HkHead,sans-serif;color:#fff;background:var(--hk-card);box-shadow:0 0 0 2px var(--hk-line)}
+.hk-q i{position:absolute;right:-14px;top:-46px;font:900 150px/1 HkHead,sans-serif;font-style:normal;color:var(--hk-gold);transform:rotate(12deg);text-shadow:0 8px 20px rgba(0,0,0,.6)}
+.hk-card{position:absolute;width:470px;height:250px;border-radius:24px;background:var(--hk-card);box-shadow:0 0 0 1.5px rgba(255,255,255,.18);text-align:center}
+.hk-card.hl{box-shadow:0 0 0 3px var(--hk-gold)}
+.hk-card .t{margin-top:22px;font:800 36px HkHead,sans-serif;color:#ffffffd0;letter-spacing:1px}
+.hk-card .n{margin-top:6px;font:400 118px/1 HkNum,sans-serif;color:#fff}
+.hk-card.hl .n{color:var(--hk-gold-hi)}
+.hk-card .u{margin-top:6px;font:600 28px HkText,sans-serif;color:#ffffffb0}

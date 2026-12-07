@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tin-vang/schemas/lan-chay.schema.json",
+  "title": "Nhật ký lan-chay.json – skill tổng ghi sau mỗi bước",
+  "description": "Bản 1.0 (07-12-2026, phiên B cài repo). tong.py nhat-ky ghi. Chưa có ket_thuc = lần chạy đang dở. Schema chỉ giữ hình dạng nhật ký.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["phien_ban_mau", "ngay", "ma_lan_chay", "kieu_goi", "may", "bat_dau", "loai_ban", "lam_lai_tu", "cac_buoc", "lan_quet", "dung_o_buoc", "ly_do_dung", "nhac_chua_duyet", "ket_thuc", "ket_qua"],
+  "properties": {
+    "phien_ban_mau": { "const": "1.0" },
+    "ngay": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "ma_lan_chay": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}-(\\d{2,}|thu\\d*)$" },
+    "kieu_goi": { "enum": ["lich", "tay", "lam_lai", "chay_thu"] },
+    "may": { "type": "string", "minLength": 1 },
+    "bat_dau": { "type": "string", "format": "date-time" },
+    "loai_ban": { "enum": ["dau_tien", "lam_lai"] },
+    "lam_lai_tu": {
+      "type": ["object", "null"], "additionalProperties": false,
+      "required": ["ma_lan_chay", "ly_do", "chay_tu_buoc"],
+      "properties": {
+        "ma_lan_chay": { "type": "string", "minLength": 1 },
+        "ly_do": { "type": "string", "minLength": 1 },
+        "chay_tu_buoc": { "enum": ["1", "2", "3", "4", "5a", "5b"] }
+      }
+    },
+    "cac_buoc": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["buoc", "bat_dau", "ket_thuc", "ket_qua", "dong_trang_thai", "lan"],
+        "properties": {
+          "buoc": { "enum": ["1", "2", "3", "4", "5a", "5b", "6"] },
+          "bat_dau": { "type": "string", "format": "date-time" },
+          "ket_thuc": { "type": ["string", "null"], "format": "date-time" },
+          "ket_qua": { "type": ["string", "null"], "description": "Chép ô ket_qua của phiếu (bước 2: kiem_tra.ket_luan), hoặc loi_script / khong_co_phieu." },
+          "dong_trang_thai": { "type": ["string", "null"] },
+          "lan": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "lan_quet": { "type": "integer", "minimum": 0, "description": "Số lần đã gọi bước 1." },
+    "dung_o_buoc": { "enum": ["0", "1", "2", "3", "4", "5a", "5b", "6", null] },
+    "ly_do_dung": { "type": ["string", "null"] },
+    "nhac_chua_duyet": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["ma_lan_chay", "ngay", "title"],
+        "properties": {
+          "ma_lan_chay": { "type": "string" },
+          "ngay": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "title": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "ket_thuc": { "type": ["string", "null"], "format": "date-time" },
+    "ket_qua": { "enum": ["da_giao", "da_bao_loi", "giao_loi", "khong_chay", "bi_ngat", null] }
+  },
+  "allOf": [
+    { "if": { "properties": { "dung_o_buoc": { "type": "string" } }, "required": ["dung_o_buoc"] },
+      "then": { "properties": { "ly_do_dung": { "type": "string", "minLength": 1 } } } },
+    { "if": { "properties": { "ket_thuc": { "type": "string" } }, "required": ["ket_thuc"] },
+      "then": { "properties": { "ket_qua": { "type": "string" } } } },
+    { "if": { "properties": { "kieu_goi": { "const": "lam_lai" } } },
+      "then": { "properties": { "lam_lai_tu": { "type": "object" } } } }
+  ]
+}

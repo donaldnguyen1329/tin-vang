@@ -1,0 +1,7 @@
+Font Việt đặt theo tên font gốc của skill wallstreet-explainer (kit/kit.css), để phần lõi
+wallstreet có chữ có dấu và không báo lỗi 404 font. Nội dung là font OFL trong ../fonts/, không sửa:
+  BebasNeue-Regular.ttf        = Anton-Regular.ttf      (số lớn)
+  AlimamaShuHeiTi-Bold.ttf     = Montserrat-VF.ttf      (tiêu đề)
+  MiSans-Regular/Medium/Semibold/Bold.ttf = Roboto-VF.ttf (chữ thường)
+  Montserrat-VF.ttf, Montserrat-Italic-VF.ttf = Montserrat-VF.ttf (chưa có bản nghiêng riêng)
+Tạo 07-12-2026 ở phiên A trên MacBook.

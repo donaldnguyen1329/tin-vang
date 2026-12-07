@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tin-vang/schemas/ban-tin.schema.json",
+  "title": "Phiếu ban-tin.json – bước 3 ghi lời bản tin",
+  "description": "Bản 1.0 (04-12-2026, phiên skill 3). Bước 4 đọc để chia cảnh, dựng bảng giá; bước 6 đưa vào Google Doc. Mọi con số trong phiếu chép nguyên từ data.json > kiem_tra; ô so_dung chỉ chỗ lấy. Schema chỉ giữ hình dạng phiếu.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["phien_ban_mau", "ngay", "ma_lan_chay", "viet_luc", "ket_qua", "dong_trang_thai", "title", "insight", "phuong_an_du_phong", "cac_nhip", "loi_ban_tin", "bang_gia", "dong_nguon", "can_duyet", "tu_kiem"],
+  "properties": {
+    "phien_ban_mau": { "const": "1.0" },
+    "ngay": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "Chép từ data.json." },
+    "ma_lan_chay": { "type": "string", "minLength": 1, "description": "Chép từ data.json." },
+    "viet_luc": { "type": "string", "format": "date-time" },
+    "ket_qua": { "enum": ["da_viet", "khong_viet"], "description": "khong_viet khi kiem_tra.ket_luan không phải dat." },
+    "dong_trang_thai": { "type": "string", "minLength": 1, "description": "Một dòng ngắn để bước 6 chép lên cột bước 3 của tab Lần chạy." },
+    "title": { "type": ["string", "null"], "description": "Giá vàng hôm nay sáng <dd/mm>: <insight>. Vừa là caption, vừa là câu hook." },
+    "insight": { "oneOf": [ { "type": "null" }, { "$ref": "#/$defs/insight" } ] },
+    "phuong_an_du_phong": {
+      "type": "array", "maxItems": 2,
+      "description": "Tối đa 2 phương án title + câu hỏi nhịp 4 còn lại, theo thứ tự ưu tiên.",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["ma", "title", "cau_hoi_nhip_4", "so_dung"],
+        "properties": {
+          "ma": { "$ref": "#/$defs/ma_insight" },
+          "title": { "type": "string", "minLength": 1 },
+          "cau_hoi_nhip_4": { "type": "string", "minLength": 1 },
+          "so_dung": { "$ref": "#/$defs/so_dung" }
+        }
+      }
+    },
+    "cac_nhip": { "type": "array", "items": { "$ref": "#/$defs/nhip" } },
+    "loi_ban_tin": { "type": ["string", "null"], "description": "Toàn văn lời đọc: các nhịp ghép theo thứ tự, cách nhau một dấu cách." },
+    "bang_gia": { "type": "array", "items": { "$ref": "#/$defs/dong_bang_gia" }, "description": "Mọi loại giá đạt kiểm tra (trừ tỷ giá), các hãng ngang nhau, cho bước 4 dựng bảng." },
+    "dong_nguon": { "type": ["string", "null"], "description": "Dòng 'Nguồn: …' trên màn hình và caption. Không đọc thành lời." },
+    "can_duyet": { "type": "array", "items": { "type": "string" } },
+    "tu_kiem": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["cau", "dat", "ghi_chu"],
+        "properties": {
+          "cau": { "type": "integer", "minimum": 1 },
+          "dat": { "type": "boolean" },
+          "ghi_chu": { "type": ["string", "null"] }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "ket_qua": { "const": "da_viet" } } },
+      "then": {
+        "properties": {
+          "title": { "type": "string", "pattern": "^Giá vàng hôm nay sáng \\d{2}/\\d{2}: .+" },
+          "insight": { "$ref": "#/$defs/insight" },
+          "cac_nhip": { "minItems": 6, "maxItems": 6 },
+          "loi_ban_tin": { "type": "string", "minLength": 1 },
+          "bang_gia": { "minItems": 1 },
+          "dong_nguon": { "type": "string", "pattern": "^Nguồn: " }
+        }
+      },
+      "else": {
+        "properties": {
+          "title": { "type": "null" }, "insight": { "type": "null" },
+          "phuong_an_du_phong": { "maxItems": 0 }, "cac_nhip": { "maxItems": 0 },
+          "loi_ban_tin": { "type": "null" }, "bang_gia": { "maxItems": 0 }, "dong_nguon": { "type": "null" }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "ma_insight": {
+      "enum": ["chuoi_ngay", "so_dau_tuan", "so_dau_thang", "thay_doi_hom_truoc", "chenh_lech", "the_gioi_thay_doi", "gia_ban_ra"],
+      "description": "Mã loại insight trong references/insight-va-title.md. Thêm loại mới thì thêm mã ở đây."
+    },
+    "so_dung": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9_]+(\\[[a-z0-9_]+\\])?(\\.[a-z0-9_]+(\\[[a-z0-9_]+\\])?)*$" },
+      "description": "Đường dẫn tới ô trong data.json chứa con số đã dùng, vd 'kiem_tra.gia[sjc_mieng].hien_thi.ban_ra', 'kiem_tra.chenh_lech_trong_nuoc_the_gioi.theo_loai[sjc_mieng].hien_thi_ban_ra'. Trong [...] là mã loại giá hoặc số thứ tự."
+    },
+    "insight": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ma", "ma_loai_gia", "so_dung"],
+      "properties": {
+        "ma": { "$ref": "#/$defs/ma_insight" },
+        "ma_loai_gia": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "so_dung": { "$ref": "#/$defs/so_dung" }
+      }
+    },
+    "nhip": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ma", "giay_goi_y", "loi", "so_dung"],
+      "properties": {
+        "ma": { "enum": ["hook", "gia_hien_tai", "the_gioi_chenh_lech", "insight", "goc_nhin_huyk", "ket"] },
+        "giay_goi_y": { "type": "string", "pattern": "^\\d{1,2}–\\d{1,2}$" },
+        "loi": { "type": "string", "minLength": 1 },
+        "so_dung": { "$ref": "#/$defs/so_dung" }
+      }
+    },
+    "dong_bang_gia": {
+      "type": "object", "additionalProperties": false,
+      "required": ["ma", "ten_hien_thi", "nguon", "gio_cap_nhat", "mua_vao", "ban_ra", "thay_doi_mua_vao", "thay_doi_ban_ra"],
+      "properties": {
+        "ma": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "ten_hien_thi": { "type": "string" },
+        "nguon": { "type": "string" },
+        "gio_cap_nhat": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}$" },
+        "mua_vao": { "type": ["string", "null"] },
+        "ban_ra": { "type": ["string", "null"] },
+        "thay_doi_mua_vao": { "type": ["string", "null"] },
+        "thay_doi_ban_ra": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

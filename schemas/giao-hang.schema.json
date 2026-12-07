@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tin-vang/schemas/giao-hang.schema.json",
+  "title": "Phiếu giao-hang.json – bước 6 ghi kết quả giao",
+  "description": "Bản 1.0 (07-12-2026, phiên B cài repo). giao_hang.py phieu ghi; skill tổng đọc ket_qua; duyet điền khi người duyệt trả lời. Schema chỉ giữ hình dạng phiếu.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["phien_ban_mau", "ngay", "ma_lan_chay", "giao_luc", "ket_qua", "dung_gio", "chay_thu", "link", "video_nen", "dong_sheet_lan_chay", "da_don", "can_duyet", "duyet"],
+  "properties": {
+    "phien_ban_mau": { "const": "1.0" },
+    "ngay": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "ma_lan_chay": { "type": "string", "minLength": 1 },
+    "giao_luc": { "type": "string", "format": "date-time", "description": "Lúc gửi tin nhắn, có múi giờ." },
+    "ket_qua": { "enum": ["da_giao", "da_bao_loi", "giao_loi"] },
+    "dung_gio": { "enum": ["dung_gio", "giao_tre", null], "description": "null khi lần chạy dừng (không có video)." },
+    "chay_thu": { "type": "boolean" },
+    "link": {
+      "type": "object", "additionalProperties": false,
+      "required": ["thu_muc", "video", "doc", "sheet", "heygen"],
+      "properties": {
+        "thu_muc": { "type": ["string", "null"] },
+        "video": { "type": ["string", "null"] },
+        "doc": { "type": ["string", "null"] },
+        "sheet": { "type": ["string", "null"] },
+        "heygen": { "type": ["string", "null"] }
+      }
+    },
+    "video_nen": {
+      "type": ["object", "null"], "additionalProperties": false,
+      "required": ["mb", "do_phan_giai", "thoi_luong_giay"],
+      "properties": {
+        "mb": { "type": "number" },
+        "do_phan_giai": { "type": "string", "pattern": "^\\d+x\\d+$" },
+        "thoi_luong_giay": { "type": "number" }
+      }
+    },
+    "dong_sheet_lan_chay": { "type": ["integer", "null"], "minimum": 2, "description": "Số dòng trên tab Lần chạy (dòng 1 là tiêu đề)." },
+    "da_don": { "type": "array", "items": { "type": "string" } },
+    "can_duyet": { "type": "array", "items": { "type": "string" } },
+    "duyet": {
+      "type": ["object", "null"], "additionalProperties": false,
+      "required": ["lua_chon", "ly_do", "luc"],
+      "properties": {
+        "lua_chon": { "enum": ["OK", "Sửa", "Bỏ"] },
+        "ly_do": { "type": ["string", "null"] },
+        "luc": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "duyet": { "type": "object", "properties": { "lua_chon": { "enum": ["Sửa", "Bỏ"] } } } } },
+      "then": { "properties": { "duyet": { "properties": { "ly_do": { "type": "string", "minLength": 1 } } } } }
+    },
+    {
+      "if": { "properties": { "ket_qua": { "const": "da_bao_loi" } } },
+      "then": { "properties": { "duyet": { "type": "null" } } }
+    }
+  ]
+}

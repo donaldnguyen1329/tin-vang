@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tin-vang/schemas/nguoi-dan.schema.json",
+  "title": "Phiếu nguoi-dan.json – bước 5a ghi clip người dẫn",
+  "description": "Bản 1.0 (07-12-2026, phiên B cài repo). dung_video.py ghi. Bước 5b đọc clip + mốc cảnh; bước 6 lấy link HeyGen, dòng trạng thái, can_duyet. Schema chỉ giữ hình dạng phiếu.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["phien_ban_mau", "ngay", "ma_lan_chay", "dung_luc", "ket_qua", "dong_trang_thai", "cong_cu", "heygen", "file_clip", "file_phu_de_srt", "khung_hinh", "do_phan_giai", "thoi_luong_giay", "toc_do_doc_thuc", "canh", "can_duyet", "tu_kiem"],
+  "properties": {
+    "phien_ban_mau": { "const": "1.0" },
+    "ngay": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "ma_lan_chay": { "type": ["string", "null"] },
+    "dung_luc": { "type": "string", "format": "date-time", "description": "Lúc gửi HeyGen, có múi giờ." },
+    "ket_qua": { "enum": ["da_dung", "khong_dung"] },
+    "dong_trang_thai": { "type": "string", "minLength": 1 },
+    "cong_cu": { "const": "heygen" },
+    "heygen": {
+      "type": ["object", "null"], "additionalProperties": false,
+      "required": ["video_id", "link", "link_tai", "avatar_look_id", "giong_doc_id", "bo_may_doc"],
+      "properties": {
+        "video_id": { "type": ["string", "null"] },
+        "link": { "type": ["string", "null"], "description": "Link xem clip trên HeyGen (chưa có chữ, bảng giá)." },
+        "link_tai": { "type": ["string", "null"], "description": "Link tải clip HeyGen trả (có hạn); 5b dùng khi 5a chưa tải được về." },
+        "avatar_look_id": { "type": "string" },
+        "giong_doc_id": { "type": "string" },
+        "bo_may_doc": { "type": ["string", "null"] }
+      }
+    },
+    "file_clip": { "type": ["string", "null"] },
+    "file_phu_de_srt": { "type": ["string", "null"] },
+    "khung_hinh": { "type": ["string", "null"], "pattern": "^\\d+:\\d+$" },
+    "do_phan_giai": { "type": ["string", "null"], "pattern": "^\\d+x\\d+$" },
+    "thoi_luong_giay": { "type": ["number", "null"] },
+    "toc_do_doc_thuc": { "type": ["number", "null"], "description": "Âm tiết lời đọc / giây nói thật." },
+    "canh": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["so_thu_tu", "ma_nhip", "bat_dau_giay", "ket_thuc_giay", "cach_tinh"],
+        "properties": {
+          "so_thu_tu": { "type": "integer", "minimum": 1 },
+          "ma_nhip": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "bat_dau_giay": { "type": "number", "minimum": 0 },
+          "ket_thuc_giay": { "type": "number", "minimum": 0 },
+          "cach_tinh": { "enum": ["theo_phu_de", "theo_khoang_lang", "uoc_tinh"] }
+        }
+      }
+    },
+    "can_duyet": { "type": "array", "items": { "type": "string" } },
+    "tu_kiem": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["cau", "dat", "ghi_chu"],
+        "properties": {
+          "cau": { "type": "integer", "minimum": 1 },
+          "dat": { "type": ["boolean", "null"], "description": "null = chưa xem (phần Claude xem bằng mắt)." },
+          "ghi_chu": { "type": ["string", "null"] }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "ket_qua": { "const": "da_dung" } } },
+      "then": { "properties": { "heygen": { "type": "object" }, "canh": { "minItems": 1 } } }
+    }
+  ]
+}

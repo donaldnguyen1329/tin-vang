@@ -1,0 +1,752 @@
+{
+  "phien_ban_mau": "1.2",
+  "ngay": "2026-12-04",
+  "ma_lan_chay": "2026-12-04-thu",
+  "che_do": "chay_thu",
+  "lan_quet": 1,
+  "thu_thap": {
+    "bat_dau": "2026-12-04T14:08:00+07:00",
+    "ket_thuc": "2026-12-04T14:12:30+07:00",
+    "noi_chay": "may_chay"
+  },
+  "gia": [
+    {
+      "ma": "sjc_mieng",
+      "ten_hien_thi": "Vàng miếng SJC",
+      "bat_buoc": true,
+      "trang_thai": "lay_duoc",
+      "so_chinh": {
+        "trang": "sjc",
+        "ten_nguon": "SJC",
+        "url": "https://sjc.com.vn/gia-vang-online",
+        "dong_tren_trang": "VÀNG SJC 1L, 10L, 1KG",
+        "la_nguon_thay_the": false,
+        "mua_vao_nguyen_van": "131,500,000",
+        "ban_ra_nguyen_van": "135,500,000",
+        "don_vi_tren_trang": "dong_tren_luong",
+        "don_vi_nguyen_van": "VNĐ / lượng",
+        "gio_cap_nhat_nguyen_van": "13:10 04/12/2026",
+        "mui_gio": "Asia/Ho_Chi_Minh",
+        "cong_cu_doc": "trinh_duyet_may_chay",
+        "doc_luc": "2026-12-04T14:08:10+07:00"
+      },
+      "doi_chieu": {
+        "trang": "doji",
+        "ten_nguon": "DOJI",
+        "url": "https://banggia.doji.vn/gold-price",
+        "dong_tren_trang": "VÀNG MIẾNG SJC",
+        "la_nguon_thay_the": false,
+        "mua_vao_nguyen_van": "13,150",
+        "ban_ra_nguyen_van": "13,550",
+        "don_vi_tren_trang": "nghin_dong_tren_chi",
+        "don_vi_nguyen_van": "Nghìn VND/chỉ",
+        "gio_cap_nhat_nguyen_van": "14:09 ngày 04/12/2026",
+        "mui_gio": "Asia/Ho_Chi_Minh",
+        "cong_cu_doc": "trinh_duyet_may_chay",
+        "doc_luc": "2026-12-04T14:09:30+07:00"
+      },
+      "cac_lan_thu": [
+        {
+          "trang": "sjc",
+          "vai_tro": "so_chinh",
+          "ket_qua": "lay_duoc",
+          "ly_do": null
+        },
+        {
+          "trang": "doji",
+          "vai_tro": "doi_chieu",
+          "ket_qua": "lay_duoc",
+          "ly_do": null
+        }
+      ],
+      "ghi_chu": null
+    },
+    {
+      "ma": "nhan_sjc",
+      "ten_hien_thi": "Vàng nhẫn SJC 9999",
+      "bat_buoc": false,
+      "trang_thai": "lay_duoc",
+      "so_chinh": {
+        "trang": "sjc",
+        "ten_nguon": "SJC",
+        "url": "https://sjc.com.vn/gia-vang-online",
+        "dong_tren_trang": "VÀNG NHẪN SJC 99,99% 1 CHỈ, 2 CHỈ, 5 CHỈ",
+        "la_nguon_thay_the": false,
+        "mua_vao_nguyen_van": "131,300,000",
+        "ban_ra_nguyen_van": "135,300,000",
+        "don_vi_tren_trang": "dong_tren_luong",
+        "don_vi_nguyen_van": "VNĐ / lượng",
+        "gio_cap_nhat_nguyen_van": "13:10 04/12/2026",
+        "mui_gio": "Asia/Ho_Chi_Minh",
+        "cong_cu_doc": "trinh_duyet_may_chay",
+        "doc_luc": "2026-12-04T14:08:10+07:00"
+      },
+      "doi_chieu": null,
+      "cac_lan_thu": [
+        {
+          "trang": "sjc",
+          "vai_tro": "so_chinh",
+          "ket_qua": "lay_duoc",
+          "ly_do": null
+        }
+      ],
+      "ghi_chu": null
+    },
+    {
+      "ma": "nhan_doji",
+      "ten_hien_thi": "Vàng nhẫn DOJI 9999",
+      "bat_buoc": false,
+      "trang_thai": "lay_duoc",
+      "so_chinh": {
+        "trang": "doji",
+        "ten_nguon": "DOJI",
+        "url": "https://banggia.doji.vn/gold-price",
+        "dong_tren_trang": "NHẪN TRÒN 9999 HƯNG THỊNH VƯỢNG",
+        "la_nguon_thay_the": false,
+        "mua_vao_nguyen_van": "13,050",
+        "ban_ra_nguyen_van": "13,550",
+        "don_vi_tren_trang": "nghin_dong_tren_chi",
+        "don_vi_nguyen_van": "Nghìn VND/chỉ",
+        "gio_cap_nhat_nguyen_van": "14:09 ngày 04/12/2026",
+        "mui_gio": "Asia/Ho_Chi_Minh",
+        "cong_cu_doc": "trinh_duyet_may_chay",
+        "doc_luc": "2026-12-04T14:09:30+07:00"
+      },
+      "doi_chieu": null,
+      "cac_lan_thu": [
+        {
+          "trang": "doji",
+          "vai_tro": "so_chinh",
+          "ket_qua": "lay_duoc",
+          "ly_do": null
+        }
+      ],
+      "ghi_chu": null
+    },
+    {
+      "ma": "nhan_btmc",
+      "ten_hien_thi": "Vàng nhẫn Bảo Tín Minh Châu 9999",
+      "bat_buoc": false,
+      "trang_thai": "lay_duoc",
+      "so_chinh": {
+        "trang": "btmc",
+        "ten_nguon": "Bảo Tín Minh Châu",
+        "url": "https://btmc.vn/",
+        "dong_tren_trang": "NHẪN TRÒN TRƠN BẢO TÍN MINH CHÂU",
+        "la_nguon_thay_the": false,
+        "mua_vao_nguyen_van": "13070",
+        "ban_ra_nguyen_van": "13570",
+        "don_vi_tren_trang": "nghin_dong_tren_chi",
+        "don_vi_nguyen_van": "ĐVT 1 = 1.000 VNĐ",
+        "gio_cap_nhat_nguyen_van": "04/12/2026 13:12",
+        "mui_gio": "Asia/Ho_Chi_Minh",
+        "cong_cu_doc": "trinh_duyet_may_chay",
+        "doc_luc": "2026-12-04T14:10:20+07:00"
+      },
+      "doi_chieu": null,
+      "cac_lan_thu": [
+        {
+          "trang": "btmc",
+          "vai_tro": "so_chinh",
+          "ket_qua": "lay_duoc",
+          "ly_do": null
+        }
+      ],
+      "ghi_chu": null
+    },
+    {
+      "ma": "the_gioi",
+      "ten_hien_thi": "Giá vàng thế giới (giao ngay)",
+      "bat_buoc": true,
+      "trang_thai": "lay_duoc",
+      "so_chinh": {
+        "trang": "kitco",
+        "ten_nguon": "Kitco",
+        "url": "https://www.kitco.com/price",
+        "dong_tren_trang": "Gold",
+        "la_nguon_thay_the": false,
+        "mua_vao_nguyen_van": "$3,643.10",
+        "ban_ra_nguyen_van": "$3,645.10",
+        "don_vi_tren_trang": "usd_tren_ounce",
+        "don_vi_nguyen_van": "USD / OZ",
+        "gio_cap_nhat_nguyen_van": "02:09:57 PM",
+        "mui_gio": "Asia/Ho_Chi_Minh",
+        "cong_cu_doc": "trinh_duyet_may_chay",
+        "doc_luc": "2026-12-04T14:11:00+07:00"
+      },
+      "doi_chieu": {
+        "trang": "doji",
+        "ten_nguon": "DOJI",
+        "url": "https://banggia.doji.vn/gold-price",
+        "dong_tren_trang": "VÀNG",
+        "la_nguon_thay_the": false,
+        "mua_vao_nguyen_van": null,
+        "ban_ra_nguyen_van": "3,639.651",
+        "don_vi_tren_trang": "usd_tren_ounce",
+        "don_vi_nguyen_van": "USD/oz",
+        "gio_cap_nhat_nguyen_van": "14:09 ngày 04/12/2026",
+        "mui_gio": "Asia/Ho_Chi_Minh",
+        "cong_cu_doc": "trinh_duyet_may_chay",
+        "doc_luc": "2026-12-04T14:09:30+07:00"
+      },
+      "cac_lan_thu": [
+        {
+          "trang": "kitco",
+          "vai_tro": "so_chinh",
+          "ket_qua": "lay_duoc",
+          "ly_do": null
+        },
+        {
+          "trang": "doji",
+          "vai_tro": "doi_chieu",
+          "ket_qua": "lay_duoc",
+          "ly_do": null
+        }
+      ],
+      "ghi_chu": "Giờ Kitco lấy ở thẻ Gold ('Updated 02:09:57 PM'), theo múi giờ trình duyệt máy chạy (trình duyệt báo Asia/Saigon, cùng múi Asia/Ho_Chi_Minh), không ghi ngày: ngày lấy theo ngày đọc. Bid ghi vào mua_vao, Ask ghi vào ban_ra. DOJI chỉ có 1 giá, ghi vào ban_ra."
+    },
+    {
+      "ma": "ty_gia_usd",
+      "ten_hien_thi": "Tỷ giá USD/VND",
+      "bat_buoc": false,
+      "trang_thai": "lay_duoc",
+      "so_chinh": {
+        "trang": "vietcombank",
+        "ten_nguon": "Vietcombank",
+        "url": "https://www.vietcombank.com.vn/vi-VN/KHCN/Cong-cu-tien-ich/Ty-gia",
+        "dong_tren_trang": "USD",
+        "la_nguon_thay_the": false,
+        "mua_vao_nguyen_van": null,
+        "ban_ra_nguyen_van": "26,350.00",
+        "don_vi_tren_trang": "dong_tren_usd",
+        "don_vi_nguyen_van": null,
+        "gio_cap_nhat_nguyen_van": "10:57 ngày 04/12/2026",
+        "mui_gio": "Asia/Ho_Chi_Minh",
+        "cong_cu_doc": "trinh_duyet_may_chay",
+        "doc_luc": "2026-12-04T14:12:00+07:00"
+      },
+      "doi_chieu": null,
+      "cac_lan_thu": [
+        {
+          "trang": "vietcombank",
+          "vai_tro": "so_chinh",
+          "ket_qua": "lay_duoc",
+          "ly_do": null
+        }
+      ],
+      "ghi_chu": null
+    }
+  ],
+  "tin_24h": {
+    "trang_thai": "khong_tim_duoc",
+    "danh_sach": [],
+    "ghi_chu": "Lần quét lúc 14h08 trong phiên skill 2 chỉ đọc giá để làm đầu vào kiểm thử bước 2; không tìm tin."
+  },
+  "ghi_chu_thieu": [],
+  "kiem_tra": {
+    "phien_ban_validate": "1.1",
+    "chay_luc": "2026-12-04T14:15:00+07:00",
+    "ket_luan": "dat",
+    "dong_trang_thai": "Đạt · 6/6 giá",
+    "lan_quet": 1,
+    "so_lan_thu_lai_toi_da": 3,
+    "can_thu_lai": [],
+    "ly_do_dung": [],
+    "kiem_tra_ky_truoc_khi_dang": false,
+    "canh_bao": [],
+    "ghi_chu": [
+      "Vàng nhẫn DOJI 9999: không có giá cùng nguồn DOJI trong 7 ngày trước, không tính tăng/giảm.",
+      "Vàng nhẫn Bảo Tín Minh Châu 9999: không có giá cùng nguồn Bảo Tín Minh Châu trong 7 ngày trước, không tính tăng/giảm."
+    ],
+    "gia_hom_truoc": {
+      "co_du_lieu": true,
+      "ghi_chu": "Đọc 10 dòng trước ngày 2026-12-04 từ tab Giá."
+    },
+    "gia": [
+      {
+        "ma": "sjc_mieng",
+        "ten_hien_thi": "Vàng miếng SJC",
+        "bat_buoc": true,
+        "ket_qua": "dat",
+        "ly_do": null,
+        "nguon": "SJC",
+        "trang": "sjc",
+        "la_nguon_thay_the": false,
+        "url": "https://sjc.com.vn/gia-vang-online",
+        "don_vi": "dong_tren_luong",
+        "mua_vao": 131500000,
+        "ban_ra": 135500000,
+        "gio_cap_nhat": "2026-12-04 13:10",
+        "ngay_suy_ra": false,
+        "cap_nhat_hom_nay": true,
+        "doi_chieu": {
+          "nguon": "DOJI",
+          "mua_vao": 131500000,
+          "ban_ra": 135500000,
+          "gio_cap_nhat": "2026-12-04 14:09",
+          "so_chieu": "ban_ra",
+          "so_chinh_dem_so": 135500000,
+          "so_doi_chieu_dem_so": 135500000,
+          "lech": 0,
+          "lech_phan_tram": 0.0,
+          "nguong": {
+            "dong_tren_luong": 500000
+          },
+          "ket_qua": "khop",
+          "ly_do": null
+        },
+        "so_hom_truoc": {
+          "ngay": "2026-12-03",
+          "nguon": "SJC",
+          "mua_vao": 133500000,
+          "ban_ra": 137500000,
+          "thay_doi_mua_vao": -2000000,
+          "phan_tram_mua_vao": -1.5,
+          "thay_doi_ban_ra": -2000000,
+          "phan_tram_ban_ra": -1.45
+        },
+        "canh_bao_bien_dong": false,
+        "hien_thi": {
+          "thay_doi_mua_vao": "giảm 2 triệu đồng/lượng (1,5%)",
+          "thay_doi_ban_ra": "giảm 2 triệu đồng/lượng (1,45%)",
+          "mua_vao": "131,5 triệu đồng/lượng",
+          "ban_ra": "135,5 triệu đồng/lượng"
+        },
+        "hien_thi_theo_chi": {
+          "mua_vao": "13,15 triệu đồng/chỉ",
+          "ban_ra": "13,55 triệu đồng/chỉ",
+          "thay_doi_mua_vao": "giảm 200 nghìn đồng/chỉ (1,5%)",
+          "thay_doi_ban_ra": "giảm 200 nghìn đồng/chỉ (1,45%)"
+        },
+        "moc_so_sanh": {
+          "dau_tuan": {
+            "ngay": "2026-11-30",
+            "nguon": "SJC",
+            "mua_vao": 136500000,
+            "ban_ra": 140500000,
+            "hien_thi": {
+              "thay_doi_mua_vao": "giảm 5 triệu đồng/lượng (3,66%)",
+              "thay_doi_ban_ra": "giảm 5 triệu đồng/lượng (3,56%)"
+            },
+            "thay_doi_mua_vao": -5000000,
+            "phan_tram_mua_vao": -3.66,
+            "thay_doi_ban_ra": -5000000,
+            "phan_tram_ban_ra": -3.56
+          },
+          "dau_thang": {
+            "ngay": "2026-12-01",
+            "nguon": "SJC",
+            "mua_vao": 136000000,
+            "ban_ra": 140000000,
+            "hien_thi": {
+              "thay_doi_mua_vao": "giảm 4,5 triệu đồng/lượng (3,31%)",
+              "thay_doi_ban_ra": "giảm 4,5 triệu đồng/lượng (3,21%)"
+            },
+            "thay_doi_mua_vao": -4500000,
+            "phan_tram_mua_vao": -3.31,
+            "thay_doi_ban_ra": -4500000,
+            "phan_tram_ban_ra": -3.21
+          },
+          "chuoi_ngay": {
+            "mua_vao": {
+              "huong": "giam",
+              "so_ngay": 5,
+              "tu_ngay": "2026-11-28",
+              "gia_tu_ngay": 139500000,
+              "thay_doi": -8000000,
+              "phan_tram": -5.73,
+              "hien_thi": "giảm 5 ngày liên tiếp",
+              "hien_thi_thay_doi": "giảm 8 triệu đồng/lượng (5,73%)"
+            },
+            "ban_ra": {
+              "huong": "giam",
+              "so_ngay": 5,
+              "tu_ngay": "2026-11-28",
+              "gia_tu_ngay": 143500000,
+              "thay_doi": -8000000,
+              "phan_tram": -5.57,
+              "hien_thi": "giảm 5 ngày liên tiếp",
+              "hien_thi_thay_doi": "giảm 8 triệu đồng/lượng (5,57%)"
+            }
+          }
+        }
+      },
+      {
+        "ma": "nhan_sjc",
+        "ten_hien_thi": "Vàng nhẫn SJC 9999",
+        "bat_buoc": false,
+        "ket_qua": "dat",
+        "ly_do": null,
+        "nguon": "SJC",
+        "trang": "sjc",
+        "la_nguon_thay_the": false,
+        "url": "https://sjc.com.vn/gia-vang-online",
+        "don_vi": "dong_tren_luong",
+        "mua_vao": 131300000,
+        "ban_ra": 135300000,
+        "gio_cap_nhat": "2026-12-04 13:10",
+        "ngay_suy_ra": false,
+        "cap_nhat_hom_nay": true,
+        "doi_chieu": null,
+        "so_hom_truoc": {
+          "ngay": "2026-12-03",
+          "nguon": "SJC",
+          "mua_vao": 133300000,
+          "ban_ra": 137300000,
+          "thay_doi_mua_vao": -2000000,
+          "phan_tram_mua_vao": -1.5,
+          "thay_doi_ban_ra": -2000000,
+          "phan_tram_ban_ra": -1.46
+        },
+        "canh_bao_bien_dong": false,
+        "hien_thi": {
+          "thay_doi_mua_vao": "giảm 2 triệu đồng/lượng (1,5%)",
+          "thay_doi_ban_ra": "giảm 2 triệu đồng/lượng (1,46%)",
+          "mua_vao": "131,3 triệu đồng/lượng",
+          "ban_ra": "135,3 triệu đồng/lượng"
+        },
+        "hien_thi_theo_chi": {
+          "mua_vao": "13,13 triệu đồng/chỉ",
+          "ban_ra": "13,53 triệu đồng/chỉ",
+          "thay_doi_mua_vao": "giảm 200 nghìn đồng/chỉ (1,5%)",
+          "thay_doi_ban_ra": "giảm 200 nghìn đồng/chỉ (1,46%)"
+        },
+        "moc_so_sanh": {
+          "dau_tuan": {
+            "ngay": "2026-12-03",
+            "nguon": "SJC",
+            "mua_vao": 133300000,
+            "ban_ra": 137300000,
+            "hien_thi": {
+              "thay_doi_mua_vao": "giảm 2 triệu đồng/lượng (1,5%)",
+              "thay_doi_ban_ra": "giảm 2 triệu đồng/lượng (1,46%)"
+            },
+            "thay_doi_mua_vao": -2000000,
+            "phan_tram_mua_vao": -1.5,
+            "thay_doi_ban_ra": -2000000,
+            "phan_tram_ban_ra": -1.46
+          },
+          "dau_thang": {
+            "ngay": "2026-12-03",
+            "nguon": "SJC",
+            "mua_vao": 133300000,
+            "ban_ra": 137300000,
+            "hien_thi": {
+              "thay_doi_mua_vao": "giảm 2 triệu đồng/lượng (1,5%)",
+              "thay_doi_ban_ra": "giảm 2 triệu đồng/lượng (1,46%)"
+            },
+            "thay_doi_mua_vao": -2000000,
+            "phan_tram_mua_vao": -1.5,
+            "thay_doi_ban_ra": -2000000,
+            "phan_tram_ban_ra": -1.46
+          },
+          "chuoi_ngay": {
+            "mua_vao": {
+              "huong": "giam",
+              "so_ngay": 1,
+              "tu_ngay": "2026-12-03",
+              "gia_tu_ngay": 133300000,
+              "thay_doi": -2000000,
+              "phan_tram": -1.5,
+              "hien_thi": "giảm 1 ngày",
+              "hien_thi_thay_doi": "giảm 2 triệu đồng/lượng (1,5%)"
+            },
+            "ban_ra": {
+              "huong": "giam",
+              "so_ngay": 1,
+              "tu_ngay": "2026-12-03",
+              "gia_tu_ngay": 137300000,
+              "thay_doi": -2000000,
+              "phan_tram": -1.46,
+              "hien_thi": "giảm 1 ngày",
+              "hien_thi_thay_doi": "giảm 2 triệu đồng/lượng (1,46%)"
+            }
+          }
+        }
+      },
+      {
+        "ma": "nhan_doji",
+        "ten_hien_thi": "Vàng nhẫn DOJI 9999",
+        "bat_buoc": false,
+        "ket_qua": "dat",
+        "ly_do": null,
+        "nguon": "DOJI",
+        "trang": "doji",
+        "la_nguon_thay_the": false,
+        "url": "https://banggia.doji.vn/gold-price",
+        "don_vi": "dong_tren_luong",
+        "mua_vao": 130500000,
+        "ban_ra": 135500000,
+        "gio_cap_nhat": "2026-12-04 14:09",
+        "ngay_suy_ra": false,
+        "cap_nhat_hom_nay": true,
+        "doi_chieu": null,
+        "so_hom_truoc": null,
+        "canh_bao_bien_dong": false,
+        "hien_thi": {
+          "mua_vao": "130,5 triệu đồng/lượng",
+          "ban_ra": "135,5 triệu đồng/lượng"
+        },
+        "hien_thi_theo_chi": {
+          "mua_vao": "13,05 triệu đồng/chỉ",
+          "ban_ra": "13,55 triệu đồng/chỉ",
+          "thay_doi_mua_vao": null,
+          "thay_doi_ban_ra": null
+        },
+        "moc_so_sanh": null
+      },
+      {
+        "ma": "nhan_btmc",
+        "ten_hien_thi": "Vàng nhẫn Bảo Tín Minh Châu 9999",
+        "bat_buoc": false,
+        "ket_qua": "dat",
+        "ly_do": null,
+        "nguon": "Bảo Tín Minh Châu",
+        "trang": "btmc",
+        "la_nguon_thay_the": false,
+        "url": "https://btmc.vn/",
+        "don_vi": "dong_tren_luong",
+        "mua_vao": 130700000,
+        "ban_ra": 135700000,
+        "gio_cap_nhat": "2026-12-04 13:12",
+        "ngay_suy_ra": false,
+        "cap_nhat_hom_nay": true,
+        "doi_chieu": null,
+        "so_hom_truoc": null,
+        "canh_bao_bien_dong": false,
+        "hien_thi": {
+          "mua_vao": "130,7 triệu đồng/lượng",
+          "ban_ra": "135,7 triệu đồng/lượng"
+        },
+        "hien_thi_theo_chi": {
+          "mua_vao": "13,07 triệu đồng/chỉ",
+          "ban_ra": "13,57 triệu đồng/chỉ",
+          "thay_doi_mua_vao": null,
+          "thay_doi_ban_ra": null
+        },
+        "moc_so_sanh": null
+      },
+      {
+        "ma": "the_gioi",
+        "ten_hien_thi": "Giá vàng thế giới (giao ngay)",
+        "bat_buoc": true,
+        "ket_qua": "dat",
+        "ly_do": null,
+        "nguon": "Kitco",
+        "trang": "kitco",
+        "la_nguon_thay_the": false,
+        "url": "https://www.kitco.com/price",
+        "don_vi": "usd_tren_ounce",
+        "mua_vao": 3643.1,
+        "ban_ra": 3645.1,
+        "gio_cap_nhat": "2026-12-04 14:09",
+        "ngay_suy_ra": true,
+        "cap_nhat_hom_nay": true,
+        "doi_chieu": {
+          "nguon": "DOJI",
+          "mua_vao": null,
+          "ban_ra": 3639.651,
+          "gio_cap_nhat": "2026-12-04 14:09",
+          "so_chieu": "diem_giua_bid_ask",
+          "so_chinh_dem_so": 3644.1,
+          "so_doi_chieu_dem_so": 3639.651,
+          "lech": 4.449,
+          "lech_phan_tram": 0.122,
+          "nguong": {
+            "phan_tram": 0.3,
+            "hai_gio_cach_nhau_phut": 0
+          },
+          "ket_qua": "khop",
+          "ly_do": null
+        },
+        "so_hom_truoc": {
+          "ngay": "2026-12-03",
+          "nguon": "Kitco",
+          "mua_vao": 3674.0,
+          "ban_ra": 3676.0,
+          "thay_doi_mua_vao": -30.9,
+          "phan_tram_mua_vao": -0.84,
+          "thay_doi_ban_ra": -30.9,
+          "phan_tram_ban_ra": -0.84
+        },
+        "canh_bao_bien_dong": false,
+        "hien_thi": {
+          "thay_doi_mua_vao": "giảm 30,90 USD/ounce (0,84%)",
+          "thay_doi_ban_ra": "giảm 30,90 USD/ounce (0,84%)",
+          "mua_vao": "3.643,10 USD/ounce",
+          "ban_ra": "3.645,10 USD/ounce"
+        },
+        "hien_thi_theo_chi": null,
+        "moc_so_sanh": {
+          "dau_tuan": {
+            "ngay": "2026-12-02",
+            "nguon": "Kitco",
+            "mua_vao": 3650.0,
+            "ban_ra": 3652.0,
+            "hien_thi": {
+              "thay_doi_mua_vao": "giảm 6,90 USD/ounce (0,19%)",
+              "thay_doi_ban_ra": "giảm 6,90 USD/ounce (0,19%)"
+            },
+            "thay_doi_mua_vao": -6.9,
+            "phan_tram_mua_vao": -0.19,
+            "thay_doi_ban_ra": -6.9,
+            "phan_tram_ban_ra": -0.19
+          },
+          "dau_thang": {
+            "ngay": "2026-12-02",
+            "nguon": "Kitco",
+            "mua_vao": 3650.0,
+            "ban_ra": 3652.0,
+            "hien_thi": {
+              "thay_doi_mua_vao": "giảm 6,90 USD/ounce (0,19%)",
+              "thay_doi_ban_ra": "giảm 6,90 USD/ounce (0,19%)"
+            },
+            "thay_doi_mua_vao": -6.9,
+            "phan_tram_mua_vao": -0.19,
+            "thay_doi_ban_ra": -6.9,
+            "phan_tram_ban_ra": -0.19
+          },
+          "chuoi_ngay": {
+            "mua_vao": {
+              "huong": "giam",
+              "so_ngay": 1,
+              "tu_ngay": "2026-12-03",
+              "gia_tu_ngay": 3674.0,
+              "thay_doi": -30.9,
+              "phan_tram": -0.84,
+              "hien_thi": "giảm 1 ngày",
+              "hien_thi_thay_doi": "giảm 30,90 USD/ounce (0,84%)"
+            },
+            "ban_ra": {
+              "huong": "giam",
+              "so_ngay": 1,
+              "tu_ngay": "2026-12-03",
+              "gia_tu_ngay": 3676.0,
+              "thay_doi": -30.9,
+              "phan_tram": -0.84,
+              "hien_thi": "giảm 1 ngày",
+              "hien_thi_thay_doi": "giảm 30,90 USD/ounce (0,84%)"
+            }
+          }
+        }
+      },
+      {
+        "ma": "ty_gia_usd",
+        "ten_hien_thi": "Tỷ giá USD/VND",
+        "bat_buoc": false,
+        "ket_qua": "dat",
+        "ly_do": null,
+        "nguon": "Vietcombank",
+        "trang": "vietcombank",
+        "la_nguon_thay_the": false,
+        "url": "https://www.vietcombank.com.vn/vi-VN/KHCN/Cong-cu-tien-ich/Ty-gia",
+        "don_vi": "dong_tren_usd",
+        "mua_vao": null,
+        "ban_ra": 26350.0,
+        "gio_cap_nhat": "2026-12-04 10:57",
+        "ngay_suy_ra": false,
+        "cap_nhat_hom_nay": true,
+        "doi_chieu": null,
+        "so_hom_truoc": {
+          "ngay": "2026-12-03",
+          "nguon": "Vietcombank",
+          "mua_vao": null,
+          "ban_ra": 26350.0,
+          "thay_doi_mua_vao": null,
+          "phan_tram_mua_vao": null,
+          "thay_doi_ban_ra": 0.0,
+          "phan_tram_ban_ra": 0.0
+        },
+        "canh_bao_bien_dong": false,
+        "hien_thi": {
+          "thay_doi_ban_ra": "đứng giá",
+          "mua_vao": null,
+          "ban_ra": "26.350 đồng/USD"
+        },
+        "hien_thi_theo_chi": null,
+        "moc_so_sanh": {
+          "dau_tuan": {
+            "ngay": "2026-12-03",
+            "nguon": "Vietcombank",
+            "mua_vao": null,
+            "ban_ra": 26350.0,
+            "hien_thi": {
+              "thay_doi_mua_vao": null,
+              "thay_doi_ban_ra": "đứng giá"
+            },
+            "thay_doi_mua_vao": null,
+            "phan_tram_mua_vao": null,
+            "thay_doi_ban_ra": 0.0,
+            "phan_tram_ban_ra": 0.0
+          },
+          "dau_thang": {
+            "ngay": "2026-12-03",
+            "nguon": "Vietcombank",
+            "mua_vao": null,
+            "ban_ra": 26350.0,
+            "hien_thi": {
+              "thay_doi_mua_vao": null,
+              "thay_doi_ban_ra": "đứng giá"
+            },
+            "thay_doi_mua_vao": null,
+            "phan_tram_mua_vao": null,
+            "thay_doi_ban_ra": 0.0,
+            "phan_tram_ban_ra": 0.0
+          },
+          "chuoi_ngay": {
+            "mua_vao": null,
+            "ban_ra": null
+          }
+        }
+      }
+    ],
+    "chenh_lech_trong_nuoc_the_gioi": {
+      "tinh_duoc": true,
+      "ly_do": null,
+      "cong_thuc": "USD/oz x tỷ giá Vietcombank bán ra x gram_moi_luong / gram_moi_ounce (chưa gồm thuế, phí)",
+      "ty_gia": 26350.0,
+      "the_gioi_quy_doi": {
+        "mua_vao": 115737485,
+        "ban_ra": 115801023
+      },
+      "hien_thi_the_gioi_quy_doi": {
+        "mua_vao": "115,74 triệu đồng/lượng",
+        "ban_ra": "115,8 triệu đồng/lượng"
+      },
+      "theo_loai": [
+        {
+          "ma": "sjc_mieng",
+          "ten_hien_thi": "Vàng miếng SJC",
+          "mua_vao": 15762515,
+          "hien_thi_mua_vao": "cao hơn 15,76 triệu đồng/lượng",
+          "ban_ra": 19698977,
+          "hien_thi_ban_ra": "cao hơn 19,7 triệu đồng/lượng"
+        },
+        {
+          "ma": "nhan_sjc",
+          "ten_hien_thi": "Vàng nhẫn SJC 9999",
+          "mua_vao": 15562515,
+          "hien_thi_mua_vao": "cao hơn 15,56 triệu đồng/lượng",
+          "ban_ra": 19498977,
+          "hien_thi_ban_ra": "cao hơn 19,5 triệu đồng/lượng"
+        },
+        {
+          "ma": "nhan_doji",
+          "ten_hien_thi": "Vàng nhẫn DOJI 9999",
+          "mua_vao": 14762515,
+          "hien_thi_mua_vao": "cao hơn 14,76 triệu đồng/lượng",
+          "ban_ra": 19698977,
+          "hien_thi_ban_ra": "cao hơn 19,7 triệu đồng/lượng"
+        },
+        {
+          "ma": "nhan_btmc",
+          "ten_hien_thi": "Vàng nhẫn Bảo Tín Minh Châu 9999",
+          "mua_vao": 14962515,
+          "hien_thi_mua_vao": "cao hơn 14,96 triệu đồng/lượng",
+          "ban_ra": 19898977,
+          "hien_thi_ban_ra": "cao hơn 19,9 triệu đồng/lượng"
+        }
+      ]
+    }
+  }
+}

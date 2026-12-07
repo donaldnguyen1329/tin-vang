@@ -1,0 +1,13 @@
+# Tài khoản riêng của từng máy (ID HeyGen, Drive, Sheet). Mẫu: config/tai-khoan.mau.yaml
+config/tai-khoan.yaml
+# Thư mục làm việc của các lần chạy (bản gốc video, phiếu) – chỉ giữ trên máy chạy
+lan-chay/
+# Thư mục dựng tạm của bộ dựng 5b
+**/dung-*/
+# Video: không đưa lên git, kể cả clip người dẫn mẫu test/nguoi-dan-mau.mp4
+# (106 MB, vượt giới hạn 100 MB một file của GitHub; chọn để ngoài git 07-12)
+*.mp4
+__pycache__/
+node_modules/
+.venv/
+.DS_Store

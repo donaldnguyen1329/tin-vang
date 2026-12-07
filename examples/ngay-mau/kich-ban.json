@@ -1,0 +1,391 @@
+{
+  "phien_ban_mau": "1.0",
+  "ngay": "2026-12-04",
+  "ma_lan_chay": "2026-12-04-thu",
+  "viet_luc": "2026-12-04T12:03:00+07:00",
+  "ket_qua": "da_viet",
+  "dong_trang_thai": "Đã viết · dọc 9:16 · 6 cảnh · ~52 giây",
+  "dinh_dang": {
+    "ma": "doc-9x16",
+    "khung_hinh": "9:16",
+    "thoi_luong_giay": [
+      45,
+      90
+    ]
+  },
+  "title": "Giá vàng hôm nay sáng 04/12: vàng miếng SJC cao hơn thế giới 20,72 triệu đồng/lượng",
+  "caption": "Giá vàng hôm nay sáng 04/12: vàng miếng SJC cao hơn thế giới 20,72 triệu đồng/lượng\nNguồn: bảng giá công bố của SJC lúc 08:33, DOJI lúc 11:59, Bảo Tín Minh Châu lúc 10:51; giá thế giới Kitco (giá Ask) lúc 11:57. Quy đổi theo tỷ giá bán ra Vietcombank 26.350 đồng/USD, chưa gồm thuế, phí.",
+  "canh": [
+    {
+      "so_thu_tu": 1,
+      "ma_nhip": "hook",
+      "kieu_canh": "mo_bai_so_lon",
+      "tu_lieu": [
+        {
+          "vai_tro": "nen",
+          "ma": "nen_toi"
+        },
+        {
+          "vai_tro": "anh",
+          "ma": "anh_thoi_vang"
+        },
+        {
+          "vai_tro": "nguoi_dan",
+          "ma": "nguoi_dan_huyk",
+          "ghi_chu": "nửa dưới khung"
+        }
+      ],
+      "chu_man_hinh": [
+        {
+          "vi_tri": "tren",
+          "noi_dung": "Giá vàng hôm nay sáng 04/12",
+          "lay_tu": [
+            "title"
+          ]
+        },
+        {
+          "vi_tri": "giua",
+          "noi_dung": "VÀNG MIẾNG SJC CAO HƠN THẾ GIỚI 20,72 TRIỆU ĐỒNG/LƯỢNG",
+          "lay_tu": [
+            "title"
+          ]
+        },
+        {
+          "vi_tri": "duoi",
+          "noi_dung": "SJC · 08:33",
+          "lay_tu": [
+            "bang_gia[sjc_mieng].nguon",
+            "bang_gia[sjc_mieng].gio_cap_nhat"
+          ]
+        }
+      ],
+      "hien_bang_gia": false,
+      "loi_hien_thi": "Giá vàng hôm nay sáng 04/12: vàng miếng SJC cao hơn thế giới 20,72 triệu đồng/lượng.",
+      "loi_doc": "Giá vàng hôm nay sáng bốn tháng mười hai: vàng miếng SJC cao hơn thế giới hai mươi phẩy bảy mươi hai triệu đồng một lượng.",
+      "am_tiet": 26,
+      "giay_uoc_tinh": 5.8
+    },
+    {
+      "so_thu_tu": 2,
+      "ma_nhip": "gia_hien_tai",
+      "kieu_canh": "bang_gia",
+      "tu_lieu": [
+        {
+          "vai_tro": "nen",
+          "ma": "nen_toi"
+        },
+        {
+          "vai_tro": "nguoi_dan",
+          "ma": "nguoi_dan_huyk",
+          "ghi_chu": "nhỏ ở góc"
+        }
+      ],
+      "chu_man_hinh": [
+        {
+          "vi_tri": "tren",
+          "noi_dung": "BẢNG GIÁ VÀNG",
+          "lay_tu": [
+            "nhan_co_dinh"
+          ]
+        },
+        {
+          "vi_tri": "giua",
+          "noi_dung": "Giá có thể còn đổi trong ngày.",
+          "lay_tu": [
+            "nhan_co_dinh"
+          ]
+        },
+        {
+          "vi_tri": "duoi",
+          "noi_dung": "Nguồn: bảng giá công bố của SJC lúc 08:33, DOJI lúc 11:59, Bảo Tín Minh Châu lúc 10:51; giá thế giới Kitco (giá Ask) lúc 11:57. Quy đổi theo tỷ giá bán ra Vietcombank 26.350 đồng/USD, chưa gồm thuế, phí.",
+          "lay_tu": [
+            "dong_nguon"
+          ]
+        }
+      ],
+      "hien_bang_gia": true,
+      "loi_hien_thi": "Hiện tại, vàng miếng SJC mua vào 133,5 triệu đồng/lượng, bán ra 137,5 triệu đồng/lượng. Vàng nhẫn SJC 9999 mua vào 13,33 triệu đồng/chỉ, bán ra 13,73 triệu đồng/chỉ.",
+      "loi_doc": "Hiện tại, vàng miếng SJC mua vào một trăm ba mươi ba phẩy năm triệu đồng một lượng, bán ra một trăm ba mươi bảy phẩy năm triệu đồng một lượng. Vàng nhẫn SJC bốn số chín mua vào mười ba phẩy ba mươi ba triệu đồng một chỉ, bán ra mười ba phẩy bảy mươi ba triệu đồng một chỉ.",
+      "am_tiet": 61,
+      "giay_uoc_tinh": 13.6
+    },
+    {
+      "so_thu_tu": 3,
+      "ma_nhip": "the_gioi_chenh_lech",
+      "kieu_canh": "nguoi_dan_va_so",
+      "tu_lieu": [
+        {
+          "vai_tro": "nen",
+          "ma": "nen_toi"
+        },
+        {
+          "vai_tro": "nguoi_dan",
+          "ma": "nguoi_dan_huyk"
+        }
+      ],
+      "chu_man_hinh": [
+        {
+          "vi_tri": "tren",
+          "noi_dung": "THẾ GIỚI",
+          "lay_tu": [
+            "nhan_co_dinh"
+          ]
+        },
+        {
+          "vi_tri": "giua",
+          "noi_dung": "3.676,00 USD/ounce",
+          "lay_tu": [
+            "bang_gia[the_gioi].ban_ra"
+          ]
+        },
+        {
+          "vi_tri": "giua",
+          "noi_dung": "quy đổi khoảng 116,78 triệu đồng/lượng",
+          "lay_tu": [
+            "cac_nhip[the_gioi_chenh_lech].loi"
+          ]
+        },
+        {
+          "vi_tri": "duoi",
+          "noi_dung": "Kitco · 11:57 · chưa gồm thuế, phí",
+          "lay_tu": [
+            "bang_gia[the_gioi].nguon",
+            "bang_gia[the_gioi].gio_cap_nhat",
+            "dong_nguon"
+          ]
+        }
+      ],
+      "hien_bang_gia": false,
+      "loi_hien_thi": "Trên thị trường thế giới, giá vàng giao ngay đang ở mức 3.676,00 USD/ounce, quy đổi khoảng 116,78 triệu đồng/lượng, chưa gồm thuế phí.",
+      "loi_doc": "Trên thị trường thế giới, giá vàng giao ngay đang ở mức ba nghìn sáu trăm bảy mươi sáu đô la Mỹ một ao-xơ, quy đổi khoảng một trăm mười sáu phẩy bảy mươi tám triệu đồng một lượng, chưa gồm thuế phí.",
+      "am_tiet": 44,
+      "giay_uoc_tinh": 9.8
+    },
+    {
+      "so_thu_tu": 4,
+      "ma_nhip": "insight",
+      "kieu_canh": "cau_hoi_va_so",
+      "tu_lieu": [
+        {
+          "vai_tro": "nen",
+          "ma": "nen_toi"
+        },
+        {
+          "vai_tro": "icon",
+          "ma": "icon_dau_hoi"
+        },
+        {
+          "vai_tro": "nguoi_dan",
+          "ma": "nguoi_dan_huyk"
+        }
+      ],
+      "chu_man_hinh": [
+        {
+          "vi_tri": "tren",
+          "noi_dung": "Mua một lượng vàng miếng SJC, bạn đang trả cao hơn giá thế giới bao nhiêu?",
+          "lay_tu": [
+            "cac_nhip[insight].loi"
+          ]
+        },
+        {
+          "vi_tri": "giua",
+          "noi_dung": "bán ra 137,5 triệu đồng/lượng",
+          "lay_tu": [
+            "cac_nhip[insight].loi"
+          ]
+        },
+        {
+          "vi_tri": "giua",
+          "noi_dung": "cao hơn 20,72 triệu đồng/lượng",
+          "lay_tu": [
+            "cac_nhip[insight].loi"
+          ]
+        },
+        {
+          "vi_tri": "duoi",
+          "noi_dung": "SJC · 08:33 · Kitco · 11:57",
+          "lay_tu": [
+            "bang_gia[sjc_mieng].nguon",
+            "bang_gia[sjc_mieng].gio_cap_nhat",
+            "bang_gia[the_gioi].nguon",
+            "bang_gia[the_gioi].gio_cap_nhat"
+          ]
+        }
+      ],
+      "hien_bang_gia": false,
+      "loi_hien_thi": "Mua một lượng vàng miếng SJC, bạn đang trả cao hơn giá thế giới bao nhiêu? Vàng miếng SJC bán ra 137,5 triệu đồng/lượng, so với giá thế giới quy đổi là cao hơn 20,72 triệu đồng/lượng.",
+      "loi_doc": "Mua một lượng vàng miếng SJC, bạn đang trả cao hơn giá thế giới bao nhiêu? Vàng miếng SJC bán ra một trăm ba mươi bảy phẩy năm triệu đồng một lượng, so với giá thế giới quy đổi là cao hơn hai mươi phẩy bảy mươi hai triệu đồng một lượng.",
+      "am_tiet": 52,
+      "giay_uoc_tinh": 11.6
+    },
+    {
+      "so_thu_tu": 5,
+      "ma_nhip": "goc_nhin_huyk",
+      "kieu_canh": "goc_nhin_xuong",
+      "tu_lieu": [
+        {
+          "vai_tro": "nguoi_dan",
+          "ma": "nguoi_dan_xuong"
+        }
+      ],
+      "chu_man_hinh": [
+        {
+          "vi_tri": "tren",
+          "noi_dung": "GÓC NHÌN NGƯỜI LÀM NGHỀ",
+          "lay_tu": [
+            "nhan_co_dinh"
+          ]
+        }
+      ],
+      "hien_bang_gia": false,
+      "loi_hien_thi": "Ở góc nhìn người thợ kim hoàn, vàng nhẫn và vàng miếng cùng là vàng ròng, nhưng khác nhau ở thương hiệu và hình thức, nên bảng giá luôn tách riêng từng loại.",
+      "loi_doc": "Ở góc nhìn người thợ kim hoàn, vàng nhẫn và vàng miếng cùng là vàng ròng, nhưng khác nhau ở thương hiệu và hình thức, nên bảng giá luôn tách riêng từng loại.",
+      "am_tiet": 33,
+      "giay_uoc_tinh": 7.3
+    },
+    {
+      "so_thu_tu": 6,
+      "ma_nhip": "ket",
+      "kieu_canh": "ket_logo",
+      "tu_lieu": [
+        {
+          "vai_tro": "nen",
+          "ma": "nen_toi"
+        },
+        {
+          "vai_tro": "nguoi_dan",
+          "ma": "nguoi_dan_huyk"
+        }
+      ],
+      "chu_man_hinh": [
+        {
+          "vi_tri": "giua",
+          "noi_dung": "Bản tin giá vàng mỗi sáng",
+          "lay_tu": [
+            "nhan_co_dinh"
+          ]
+        },
+        {
+          "vi_tri": "duoi",
+          "noi_dung": "Giá có thể còn đổi trong ngày.",
+          "lay_tu": [
+            "cac_nhip[ket].loi"
+          ]
+        }
+      ],
+      "hien_bang_gia": false,
+      "loi_hien_thi": "Giá có thể còn đổi trong ngày. Theo dõi HuyK để có bản tin sáng mai.",
+      "loi_doc": "Giá có thể còn đổi trong ngày. Theo dõi HuyK để có bản tin sáng mai.",
+      "am_tiet": 16,
+      "giay_uoc_tinh": 3.6
+    }
+  ],
+  "bang_gia": [
+    {
+      "ma": "sjc_mieng",
+      "ten_hien_thi": "Vàng miếng SJC",
+      "nguon": "SJC",
+      "gio_cap_nhat": "2026-12-04 08:33",
+      "mua_vao": "133,5 triệu đồng/lượng",
+      "ban_ra": "137,5 triệu đồng/lượng",
+      "thay_doi_mua_vao": null,
+      "thay_doi_ban_ra": null,
+      "mui_ten_mua_vao": null,
+      "mui_ten_ban_ra": null
+    },
+    {
+      "ma": "nhan_sjc",
+      "ten_hien_thi": "Vàng nhẫn SJC 9999",
+      "nguon": "SJC",
+      "gio_cap_nhat": "2026-12-04 08:33",
+      "mua_vao": "133,3 triệu đồng/lượng",
+      "ban_ra": "137,3 triệu đồng/lượng",
+      "thay_doi_mua_vao": null,
+      "thay_doi_ban_ra": null,
+      "mui_ten_mua_vao": null,
+      "mui_ten_ban_ra": null
+    },
+    {
+      "ma": "nhan_doji",
+      "ten_hien_thi": "Vàng nhẫn DOJI 9999",
+      "nguon": "DOJI",
+      "gio_cap_nhat": "2026-12-04 11:59",
+      "mua_vao": "131 triệu đồng/lượng",
+      "ban_ra": "136 triệu đồng/lượng",
+      "thay_doi_mua_vao": null,
+      "thay_doi_ban_ra": null,
+      "mui_ten_mua_vao": null,
+      "mui_ten_ban_ra": null
+    },
+    {
+      "ma": "nhan_btmc",
+      "ten_hien_thi": "Vàng nhẫn Bảo Tín Minh Châu 9999",
+      "nguon": "Bảo Tín Minh Châu",
+      "gio_cap_nhat": "2026-12-04 10:51",
+      "mua_vao": "130,9 triệu đồng/lượng",
+      "ban_ra": "135,9 triệu đồng/lượng",
+      "thay_doi_mua_vao": null,
+      "thay_doi_ban_ra": null,
+      "mui_ten_mua_vao": null,
+      "mui_ten_ban_ra": null
+    },
+    {
+      "ma": "the_gioi",
+      "ten_hien_thi": "Giá vàng thế giới (giao ngay)",
+      "nguon": "Kitco",
+      "gio_cap_nhat": "2026-12-04 11:57",
+      "mua_vao": "3.674,00 USD/ounce",
+      "ban_ra": "3.676,00 USD/ounce",
+      "thay_doi_mua_vao": null,
+      "thay_doi_ban_ra": null,
+      "mui_ten_mua_vao": null,
+      "mui_ten_ban_ra": null
+    }
+  ],
+  "dong_nguon": "Nguồn: bảng giá công bố của SJC lúc 08:33, DOJI lúc 11:59, Bảo Tín Minh Châu lúc 10:51; giá thế giới Kitco (giá Ask) lúc 11:57. Quy đổi theo tỷ giá bán ra Vietcombank 26.350 đồng/USD, chưa gồm thuế, phí.",
+  "tong_am_tiet": 232,
+  "tong_giay_uoc_tinh": 51.6,
+  "can_duyet": [],
+  "tu_kiem": [
+    {
+      "cau": 1,
+      "dat": true,
+      "ghi_chu": "kiem_kich_ban.py"
+    },
+    {
+      "cau": 2,
+      "dat": true,
+      "ghi_chu": "kiem_kich_ban.py"
+    },
+    {
+      "cau": 3,
+      "dat": true,
+      "ghi_chu": "kiem_kich_ban.py"
+    },
+    {
+      "cau": 4,
+      "dat": true,
+      "ghi_chu": "kiem_kich_ban.py"
+    },
+    {
+      "cau": 5,
+      "dat": true,
+      "ghi_chu": "kiem_kich_ban.py"
+    },
+    {
+      "cau": 6,
+      "dat": true,
+      "ghi_chu": "kiem_kich_ban.py"
+    },
+    {
+      "cau": 7,
+      "dat": true,
+      "ghi_chu": null
+    },
+    {
+      "cau": 8,
+      "dat": true,
+      "ghi_chu": null
+    }
+  ]
+}
