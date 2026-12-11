@@ -184,7 +184,7 @@ def canh_hoi(c, ci, m, kb):
             break
         truoc, so, sau = tach_so(g["noi_dung"])
         lan = 2 if (m.tu(so_c, so, 2) is not None) else 1
-        t = (m.tu(so_c, so, lan) or m.tu(so_c, so) or m.c(so_c)["bat_dau"] + 2) - 0.15
+        t = kip_dung_yen((m.tu(so_c, so, lan) or m.tu(so_c, so) or m.c(so_c)["bat_dau"] + 2) - 0.15, m.c(so_c))
         the.append({"nhan": truoc, "so": so, "don_vi": sau, "at": t, "chay": True})
         ds.append({"canh": so_c, "chuoi": so, "o_goc": f"canh[{ci}].chu_man_hinh[{gi}].noi_dung", "so_chay": True, "xuat_hien": t})
         k += 1
